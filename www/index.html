@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha do Direito</title>
+<meta name="theme-color" content="#3347E4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trilha do Direito">
+<meta name="description" content="Estude direito em lições curtas, estilo jogo, com sincronização entre web, celular e tablet.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="config.js"></script>
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Layout idea: uma trilha de "artigos" numerados, módulos como "títulos" de uma lei, botões grossos de jogo. */
+:root{
+  --bg:#EEF0F7; --surface:#FFFFFF; --ink:#151936; --muted:#59607F; --line:#D8DCEC; --line-d:#C3C8DE;
+  --brand:#3347E4; --brand-d:#2232B0; --brand-soft:#E3E7FD; --brand-ink:#2232B0;
+  --ok:#17895A; --ok-d:#0F6542; --ok-soft:#DDF5E8; --ok-ink:#0B5A38;
+  --bad:#D8334A; --bad-d:#A5223A; --bad-soft:#FCE3E7; --bad-ink:#8F1B31;
+  --gold:#E8A317; --node-l:46%;
+  --f-display:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1120; --surface:#171B31; --ink:#EEF0FF; --muted:#A4ABCB; --line:#2A3050; --line-d:#1F2440;
+    --brand:#6877FF; --brand-d:#3F4DD0; --brand-soft:#232A66; --brand-ink:#B5BEFF;
+    --ok:#2FB57D; --ok-d:#1C7F57; --ok-soft:#123A2B; --ok-ink:#86E8B9;
+    --bad:#EF5A70; --bad-d:#B3354A; --bad-soft:#47202B; --bad-ink:#FFA3B2;
+    --node-l:54%;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1120; --surface:#171B31; --ink:#EEF0FF; --muted:#A4ABCB; --line:#2A3050; --line-d:#1F2440;
+  --brand:#6877FF; --brand-d:#3F4DD0; --brand-soft:#232A66; --brand-ink:#B5BEFF;
+  --ok:#2FB57D; --ok-d:#1C7F57; --ok-soft:#123A2B; --ok-ink:#86E8B9;
+  --bad:#EF5A70; --bad-d:#B3354A; --bad-soft:#47202B; --bad-ink:#FFA3B2;
+  --node-l:54%;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.15}
+p{margin:0}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
+.icon{display:inline-flex;width:1em;height:1em;flex:none}
+.icon svg{width:100%;height:100%}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line)}
+.top-in{max-width:560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;font:800 19px var(--f-display);letter-spacing:-.01em;margin-right:auto}
+.brand .icon{font-size:26px;color:var(--brand)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:800 15px var(--f-body);padding:6px 12px;border-radius:999px;background:var(--surface);border:2px solid var(--line);font-variant-numeric:tabular-nums}
+.pill .icon{font-size:18px}
+.pill.xp .icon{color:var(--gold)}
+.pill.days .icon{color:#E8662A}
+.app{max-width:560px;margin:0 auto;padding:18px 16px 110px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:2px solid var(--line)}
+.nav-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 8px}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;text-decoration:none;color:var(--muted);font:800 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;border:2px solid transparent}
+.nav a .icon{font-size:24px}
+.nav a[aria-current="page"]{color:var(--brand-ink);background:var(--brand-soft);border-color:var(--brand)}
+.nav .badge{position:absolute}
+
+/* buttons */
+.btn{font:800 15px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;border-radius:16px;border:0;background:var(--brand);color:#fff;cursor:pointer;box-shadow:0 5px 0 var(--brand-d);transition:transform .08s,box-shadow .08s;display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--brand-d)}
+.btn:disabled{background:var(--line);color:var(--muted);box-shadow:0 5px 0 var(--line-d);cursor:not-allowed;transform:none}
+.btn.ok{background:var(--ok);box-shadow:0 5px 0 var(--ok-d)}
+.btn.ok:active{box-shadow:0 1px 0 var(--ok-d)}
+.btn.bad{background:var(--bad);box-shadow:0 5px 0 var(--bad-d)}
+.btn.bad:active{box-shadow:0 1px 0 var(--bad-d)}
+.btn.ghost{background:var(--surface);color:var(--brand-ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.btn.block{width:100%}
+.btn.small{padding:10px 16px;font-size:13px}
+
+/* hero */
+.hero{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:18px;display:grid;gap:6px;box-shadow:0 5px 0 var(--line)}
+.hero .art{font:800 56px/1 var(--f-display);color:var(--brand);letter-spacing:-.03em}
+.hero .eyebrow{font:800 12px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.hero h2{font-size:24px}
+.hero p.sub{color:var(--muted);font-size:15px}
+.hero .act{margin-top:12px}
+
+/* modules and path */
+.mod{margin-top:34px;--h:235}
+.mod-head{background:hsl(var(--h) 66% 44%);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 hsl(var(--h) 66% 30%);display:grid;gap:4px}
+.mod-head .tit{font:800 12px var(--f-body);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.mod-head h2{font-size:22px}
+.mod-head p{font-size:14px;opacity:.95}
+.mod-head .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:6px}
+.mod-head .bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .4s}
+.nodes{display:flex;flex-direction:column;align-items:center;gap:18px;padding:26px 0 8px}
+.nodewrap{display:flex;flex-direction:column;align-items:center;gap:8px;width:190px;position:relative}
+.nodewrap .art{font:800 12px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nodewrap .nm{font:700 15px/1.25 var(--f-body);text-align:center;text-wrap:balance}
+.node{width:76px;height:76px;border-radius:50%;border:4px solid hsl(var(--h) 66% var(--node-l));background:var(--surface);color:hsl(var(--h) 66% var(--node-l));font-size:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 0 hsl(var(--h) 50% 80% / .9);transition:transform .08s,box-shadow .08s;position:relative}
+:root[data-theme="dark"] .node{box-shadow:0 6px 0 hsl(var(--h) 40% 22%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .node{box-shadow:0 6px 0 hsl(var(--h) 40% 22%)}}
+.node:active{transform:translateY(5px);box-shadow:0 1px 0 hsl(var(--h) 50% 70%)}
+.node.done{background:hsl(var(--h) 66% var(--node-l));color:#fff;box-shadow:0 6px 0 hsl(var(--h) 66% 30%)}
+.node.done:active{box-shadow:0 1px 0 hsl(var(--h) 66% 30%)}
+.node .star{position:absolute;right:-6px;top:-6px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#3b2a00;font-size:15px;display:flex;align-items:center;justify-content:center;border:3px solid var(--bg)}
+.node.next::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid hsl(var(--h) 66% var(--node-l));opacity:.5;animation:ring 2s ease-out infinite}
+@keyframes ring{from{transform:scale(.88);opacity:.6}to{transform:scale(1.12);opacity:0}}
+.bubble{position:absolute;top:-34px;background:var(--ink);color:var(--bg);font:800 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:10px;white-space:nowrap}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:var(--ink);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.nodewrap.next{margin-top:22px}
+.more{margin-top:14px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:4px 14px}
+.more summary{cursor:pointer;font:800 13px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:10px 0;color:var(--muted)}
+.more ul{margin:0 0 12px;padding-left:18px;color:var(--ink);font-size:15px;display:grid;gap:4px}
+.more a{color:var(--brand-ink);font-weight:700}
+
+/* generic cards */
+.card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px}
+.h-page{font-size:28px;margin:6px 0 4px}
+.lead{color:var(--muted);margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.stat b{display:block;font:800 26px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.rank{display:grid;gap:8px;margin-bottom:12px}
+.rank .nm{font:800 30px var(--f-display);letter-spacing:-.02em}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .4s}
+.sec{font:800 13px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bd{display:flex;gap:10px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.bd .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--line);color:var(--muted);flex:none}
+.bd.on .ic{background:var(--gold);color:#3b2a00}
+.bd.off{opacity:.65}
+.bd b{display:block;font-size:14px;line-height:1.2}
+.bd span{font-size:12px;color:var(--muted)}
+.rev-list{display:grid;gap:8px;margin-top:10px}
+.rev-row{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700}
+.rev-row span:last-child{color:var(--bad);font-variant-numeric:tabular-nums}
+.empty{text-align:center;padding:26px 10px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.row-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* lesson overlay */
+#lesson{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.l-top{display:flex;align-items:center;gap:14px;max-width:640px;width:100%;margin:0 auto;padding:14px 16px}
+.l-x{border:0;background:none;color:var(--muted);font-size:30px;cursor:pointer;padding:2px;border-radius:10px;display:flex}
+.l-bar{flex:1;height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.l-bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .35s}
+.l-body{flex:1;overflow:auto;max-width:640px;width:100%;margin:0 auto;padding:10px 16px 24px}
+.l-foot{border-top:2px solid var(--line);background:var(--surface)}
+.l-foot-in{max-width:640px;margin:0 auto;padding:14px 16px 18px;display:grid;gap:10px}
+.fb{display:grid;gap:4px;padding:2px 0 4px}
+.l-foot.ok{background:var(--ok-soft);border-color:var(--ok)}
+.l-foot.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb h3{font-size:20px}
+.l-foot.ok .fb{color:var(--ok-ink)}
+.l-foot.bad .fb{color:var(--bad-ink)}
+.fb p{font-size:15px;color:var(--ink)}
+.fb ol,.fb ul{margin:4px 0;padding-left:20px;font-size:15px;color:var(--ink)}
+.kicker{font:800 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:8px}
+.ex .q{font-size:24px;margin-bottom:18px}
+.ex .ctx{background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--brand);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 14px;background:var(--surface);border:2px solid var(--line);border-radius:16px;font:600 16px/1.35 var(--f-body);cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 13px var(--f-body);color:var(--muted)}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 4px 0 var(--brand)}
+.opt.sel .k{border-color:var(--brand);color:var(--brand-ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft);box-shadow:0 4px 0 var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);box-shadow:0 4px 0 var(--bad)}
+.opt:disabled{cursor:default}
+.sentence{font:600 21px/2.1 var(--f-body);margin-bottom:22px}
+.slot{display:inline-block;min-width:110px;min-height:40px;vertical-align:middle;margin:0 4px;padding:4px 12px;border-radius:12px;border:2px dashed var(--line-d);background:transparent;font:800 17px var(--f-body);color:var(--brand-ink);cursor:pointer}
+.slot.filled{border-style:solid;border-color:var(--brand);background:var(--brand-soft)}
+.slot.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ok-ink)}
+.slot.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad-ink)}
+.bank{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font:700 16px var(--f-body);cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.chip.used{background:var(--line);color:transparent;box-shadow:none;border-color:var(--line)}
+.chip.wide{width:100%;text-align:left;font-weight:600;line-height:1.35}
+.line{display:grid;gap:8px;min-height:60px;padding-bottom:14px;margin-bottom:14px;border-bottom:2px solid var(--line)}
+.row{display:flex;gap:10px;align-items:stretch}
+.row .n{flex:none;width:30px;display:flex;align-items:center;justify-content:center;font:800 15px var(--f-display);color:var(--brand-ink)}
+.row .chip{flex:1}
+.row .chip.right{border-color:var(--ok);background:var(--ok-soft)}
+.row .chip.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.ph{color:var(--muted);font-size:15px;padding:14px 4px}
+.pool{display:grid;gap:8px}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mcols .col{display:grid;gap:10px}
+.cell{padding:12px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font:600 15px/1.3 var(--f-body);text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--line);min-height:56px;transition:transform .08s,box-shadow .08s}
+.cell:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.cell.sel{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 4px 0 var(--brand)}
+.cell.bad{border-color:var(--bad);background:var(--bad-soft);box-shadow:0 4px 0 var(--bad)}
+.cell.matched{border-color:var(--ok);background:var(--ok-soft);color:var(--ok-ink);box-shadow:none;opacity:.8;cursor:default}
+.sortprog{font:800 13px var(--f-body);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.sortcard{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:26px 18px;font:800 22px/1.25 var(--f-display);text-align:center;margin-bottom:18px;min-height:96px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 var(--line)}
+.buckets{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.bucket{padding:14px 12px;border-radius:16px;border:2px solid var(--line);background:var(--surface);font:800 15px/1.25 var(--f-body);cursor:pointer;box-shadow:0 4px 0 var(--line);display:grid;gap:8px;align-content:start;text-align:center}
+.bucket:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.bucket.right{border-color:var(--ok);background:var(--ok-soft)}
+.bucket.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.tags span{font:600 12px var(--f-body);background:var(--bg);border-radius:8px;padding:2px 8px;color:var(--muted)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* finish and modal */
+.done-wrap{display:grid;gap:18px;text-align:center;padding-top:26px}
+.done-wrap h1{font-size:36px}
+.done-wrap .seal{width:104px;height:104px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:54px;background:var(--brand);color:#fff;box-shadow:0 6px 0 var(--brand-d)}
+.done-wrap .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.done-wrap .stat{text-align:center}
+.rankup{background:var(--brand-soft);border:2px solid var(--brand);color:var(--brand-ink);border-radius:16px;padding:12px;font-weight:800}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(10,12,28,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.modal .box{background:var(--surface);border-radius:24px;padding:20px;width:100%;max-width:440px;display:grid;gap:12px;border:2px solid var(--line)}
+.modal h3{font-size:22px}
+@media (min-width:560px){.modal{align-items:center}}
+
+/* estudar */
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.smod{margin-top:22px;--h:235}
+.alist{display:grid;gap:10px;margin-top:14px}
+.arow{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.arow .amain{flex:1;display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
+.arow .st{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--line);color:var(--muted)}
+.arow .st.on{background:var(--ok);color:#fff}
+.arow .tx{display:grid;gap:2px;min-width:0}
+.arow .tx b{font:700 15px/1.25 var(--f-body)}
+.arow .tx small{font-size:12px;color:var(--muted);font-weight:600}
+.more h4{margin:14px 0 6px;font:800 12px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lnks{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.lnk{display:grid;gap:1px;font-size:15px}
+.lnk .d{font-size:13px;color:var(--muted)}
+.lnk .t{font-weight:700}
+.search{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:600 16px var(--f-body);margin-bottom:10px}
+.gloss{display:grid;gap:8px}
+.gloss .g{display:grid;gap:2px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.gloss .g a{color:var(--brand-ink);text-decoration:none}
+.gloss .g span{color:var(--muted)}
+.back{display:inline-block;margin:2px 0 10px;font:800 13px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink);text-decoration:none}
+.aula{--h:235}
+.aula .at{font-size:30px;letter-spacing:-.01em;margin:2px 0 6px}
+.aula .meta{font:700 13px var(--f-body);color:var(--muted);margin-bottom:10px}
+.aula .intro{font-size:18px;line-height:1.55;padding:14px 16px;border-left:6px solid hsl(var(--h) 66% 50%);background:var(--surface);border-radius:0 14px 14px 0;margin-bottom:6px}
+.ah{font-size:22px;margin:28px 0 8px}
+.ap{font-size:17px;line-height:1.7;margin:0 0 12px;max-width:68ch}
+.al{margin:0 0 12px;padding-left:22px;display:grid;gap:8px;font-size:17px;line-height:1.6;max-width:68ch}
+.abox{background:var(--brand-soft);border-radius:16px;padding:12px 16px;margin:14px 0}
+.abox b{font:800 12px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--brand-ink)}
+.abox p{margin:4px 0 0;font-size:16px;line-height:1.6}
+.alaw{margin:14px 0;padding:12px 16px;border-left:4px solid var(--line-d);background:var(--surface);border-radius:0 14px 14px 0}
+.alaw p{font:500 16px/1.6 var(--f-display);margin:0 0 6px}
+.alaw cite{font:800 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-style:normal}
+.terms{display:grid;gap:8px}
+.term{display:grid;gap:2px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.term span{color:var(--muted)}
+.resumo{margin-top:22px;background:var(--surface);border:2px solid var(--brand);border-radius:20px;padding:14px 18px}
+.resumo h2{font-size:20px;margin-bottom:8px}
+.cta{display:grid;gap:12px;margin-top:26px}
+.row-actions{align-items:center}
+
+/* conta, avisos e tablets */
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font:700 14px var(--f-body);z-index:90;max-width:90vw;text-align:center}
+.linkbtn{background:none;border:0;color:var(--brand-ink);font:700 14px var(--f-body);text-decoration:underline;cursor:pointer;padding:6px;justify-self:start}
+.form-msg{min-height:1.2em;font-size:14px;color:var(--bad-ink);margin:0}
+.banner{margin-bottom:16px;display:grid;gap:10px}
+.sy-ok{color:var(--ok-ink)}.sy-error{color:var(--bad-ink)}
+.modal .search{margin-bottom:0}
+@media (min-width:768px){
+  .top-in,.nav-in,.app{max-width:760px}
+  .l-top,.l-body,.l-foot-in{max-width:760px}
+  .app{padding-top:26px}
+  .ex .q{font-size:30px}.opt{font-size:18px;padding:16px 18px}.chip{font-size:17px}.sentence{font-size:25px}
+  .hero .art{font-size:68px}.hero h2{font-size:30px}
+  .nodewrap{width:240px}.node{width:88px;height:88px;font-size:38px}
+  .ap,.al{font-size:18px}.aula .at{font-size:38px}.aula .intro{font-size:20px}
+  .badges{grid-template-columns:repeat(3,1fr)}
+  .alist{grid-template-columns:1fr 1fr}
+  .terms{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1100px){
+  .app,.top-in,.nav-in{max-width:880px}
+  .l-top,.l-body,.l-foot-in{max-width:820px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><span class="icon" id="brand-ic"></span>Trilha do Direito</div>
+  <span class="pill xp" id="pill-xp" title="Pontos de experiência"></span>
+  <span class="pill days" id="pill-days" title="Dias em que você estudou"></span>
+</div></header>
+<main class="app" id="main"></main>
+<nav class="nav" aria-label="Seções"><div class="nav-in" id="nav"></div></nav>
+<div id="lesson" hidden></div>
+<noscript>Esta página precisa de JavaScript para funcionar.</noscript>
+
+<script>
+"use strict";
+/* ------------------------------------------------------------------ ícones */
+const ICONS={
+  scale:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  flame:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',
+  star:'<path d="M12 3l2.8 6 6.2.7-4.7 4.3 1.4 6.5L12 17.2 6.3 20.5l1.4-6.5L3 9.7 9.2 9z"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/>',
+  review:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+  user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
+  path:'<path d="M5 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>'
+};
+function icon(name){
+  const s=document.createElement('span');s.className='icon';s.setAttribute('aria-hidden','true');
+  s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>';
+  return s;
+}
+function h(tag,props,...kids){
+  const e=document.createElement(tag);
+  if(props)for(const k in props){const v=props[k];
+    if(v==null||v===false)continue;
+    if(k==='class')e.className=v;
+    else if(k==='style')e.style.cssText=v;
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v===true?'':v);}
+  for(const c of kids.flat(Infinity)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}
+  return e;
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const fmt=n=>Number(n).toLocaleString('pt-BR');
+
+/* ------------------------------------------------------------------ conteúdo */
+const mc=(q,o,a,e,ctx)=>({t:'mc',q,o,a,e,ctx});
+const tf=(q,a,e)=>({t:'tf',q,a,e});
+const fill=(q,o,a,e)=>({t:'fill',q,o,a,e});
+const order=(q,o,e)=>({t:'order',q,o,e});
+const match=(p,e)=>({t:'match',q:'Toque em um termo e depois no que combina com ele.',p,e});
+const sort=(q,b,i,e)=>({t:'sort',q,b,i,e});
+
+const MODS=[
+{id:'m1',h:235,t:'Introdução ao Direito',s:'O que é o direito e como ele funciona',
+ res:['Livro: Introdução ao Estudo do Direito, de Paulo Nader','YouTube: canal Direito Sem Aperreio, episódios introdutórios','Site: JusBrasil, artigos gratuitos de introdução'],
+ ls:[
+ {id:'m1l1',n:'O que é direito',art:'1º',ex:[
+  mc('Para que serve, em essência, o direito?',['Organizar a convivência e resolver conflitos por meio de regras','Apenas punir quem comete crimes','Definir o que é moralmente perfeito','Cobrar impostos dos cidadãos'],0,'O direito é o conjunto de normas que organiza a vida em sociedade e oferece meios de resolver conflitos. Punir crimes é só uma de suas partes.'),
+  tf('Toda regra moral também é uma regra jurídica.',false,'Falso. Muitas regras morais não têm consequência imposta pelo Estado. A norma jurídica se distingue porque o Estado pode obrigar ao cumprimento e aplicar sanção.'),
+  sort('Direito público ou privado?',['Direito público','Direito privado'],[['Direito Constitucional',0],['Direito Penal',0],['Direito Tributário',0],['Direito Civil',1],['Direito Empresarial',1],['Direito Administrativo',0]],'No direito público o Estado atua com poder de império (Constitucional, Penal, Tributário, Administrativo). O direito privado regula as relações entre particulares (Civil, Empresarial).'),
+  match([['Lei','Texto escrito aprovado pelo Legislativo'],['Costume','Prática repetida que a sociedade considera obrigatória'],['Jurisprudência','Conjunto de decisões reiteradas dos tribunais'],['Doutrina','Estudos e opiniões de juristas']],'São as principais fontes do direito. A lei é a mais importante no Brasil, mas as outras ajudam a interpretar e a completar o que ela não diz.'),
+  mc('Qual fonte do direito o juiz usa diretamente?',['Lei','Doutrina','Costume','Jurisprudência'],0,'O texto do Código Civil é lei. Doutrina e jurisprudência ajudam a interpretá-la, mas a fonte aplicada diretamente é a lei.','Um juiz resolve um caso aplicando o texto de um artigo do Código Civil.'),
+  fill('Quando alguém descumpre uma regra jurídica, a consequência prevista chama-se ___.',['sanção','doutrina','costume','promulgação'],'sanção','Sanção é a consequência para o descumprimento da norma: multa, indenização, prisão, entre outras.'),
+  tf('No Brasil, costumes nunca têm relevância jurídica.',false,'Falso. A LINDB (art. 4º) diz que, se a lei for omissa, o juiz decide com base na analogia, nos costumes e nos princípios gerais de direito.')
+ ]},
+ {id:'m1l2',n:'Hierarquia das leis',art:'2º',ex:[
+  order('Coloque as normas da mais alta para a mais baixa na hierarquia.',['Constituição Federal','Lei complementar','Lei ordinária','Decreto','Portaria'],'Na pirâmide clássica, tudo precisa respeitar a Constituição. Tecnicamente, lei complementar e ordinária se distinguem mais pela matéria e pelo quórum de votação do que por superioridade, mas essa ordem é a usada para estudar.'),
+  mc('Uma lei ordinária contraria a Constituição. O que pode acontecer?',['Ela pode ser declarada inconstitucional e deixar de valer','Ela passa a valer mais que a Constituição','Nada, as duas convivem normalmente','O presidente decide qual vale'],0,'Normas que contrariam a Constituição são inconstitucionais e podem ser afastadas pelo controle de constitucionalidade.'),
+  mc('Quem dá a palavra final sobre a constitucionalidade de uma lei federal?',['Supremo Tribunal Federal (STF)','Superior Tribunal de Justiça (STJ)','Presidente da República','Senado Federal'],0,'O STF é o guardião da Constituição (CF, art. 102).'),
+  match([['Lei ordinária','Aprovada, em regra, por maioria simples'],['Lei complementar','Exige maioria absoluta dos parlamentares'],['Emenda constitucional','Altera o texto da Constituição, com 3/5 em dois turnos'],['Decreto','Ato do chefe do Executivo que regulamenta a lei']],'A Constituição exige quóruns diferentes para cada espécie: maioria simples (art. 47), absoluta (art. 69) e três quintos em dois turnos para emendas (art. 60, §2º).'),
+  tf('Um decreto pode criar um crime.',false,'Falso. Só lei em sentido formal pode criar crimes e penas (CF, art. 5º, XXXIX). É o princípio da legalidade penal.'),
+  fill('Ninguém é obrigado a fazer ou deixar de fazer alguma coisa senão em virtude de ___.',['lei','decreto','costume','ordem verbal'],'lei','Esse é o princípio da legalidade (CF, art. 5º, II).'),
+  mc('Salvo disposição em contrário, em quantos dias uma lei começa a valer depois de publicada?',['15 dias','30 dias','45 dias','90 dias'],2,'A LINDB (art. 1º) fixa 45 dias para a vigência em todo o país, salvo se a própria lei disser outro prazo.')
+ ]}
+]},
+{id:'m2',h:205,t:'Direito Constitucional',s:'A Constituição e os direitos fundamentais',
+ res:['Livro: Curso de Direito Constitucional, de Alexandre de Moraes','YouTube: canal Estratégia Concursos, aulas gratuitas de constitucional','Constituição Federal completa em planalto.gov.br'],
+ ls:[
+ {id:'m2l1',n:'A Constituição de 1988',art:'3º',ex:[
+  mc('Em que ano foi promulgada a atual Constituição Federal?',['1946','1967','1988','2002'],2,'A Constituição foi promulgada em 5 de outubro de 1988, depois do período da ditadura militar.'),
+  mc('Que apelido a Constituição de 1988 recebeu por ampliar direitos?',['Constituição Imperial','Constituição Cidadã','Carta do Estado Novo','Constituição Provisória'],1,'Ulysses Guimarães, presidente da Assembleia Constituinte, a chamou de Constituição Cidadã.'),
+  match([['Legislativo','Faz as leis'],['Executivo','Administra e executa as leis'],['Judiciário','Julga e resolve conflitos'],['Congresso Nacional','Câmara dos Deputados mais Senado Federal']],'Os três Poderes são independentes e harmônicos entre si (CF, art. 2º). O Congresso Nacional é o órgão do Poder Legislativo federal.'),
+  sort('A que Poder pertence cada cargo?',['Legislativo','Executivo','Judiciário'],[['Presidente da República',1],['Deputado federal',0],['Ministro do STF',2],['Senador',0],['Governador',1],['Juiz de direito',2]],'Quem faz leis integra o Legislativo, quem administra integra o Executivo e quem julga integra o Judiciário.'),
+  tf('A separação de poderes impede que um Poder fiscalize ou limite os outros.',false,'Falso. Pelo sistema de freios e contrapesos, cada Poder controla os outros para evitar abusos.'),
+  fill('A Constituição garante a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à ___.',['propriedade','herança','religião','moradia'],'propriedade','É o rol do caput do art. 5º. A moradia é direito social, previsto no art. 6º.'),
+  mc('Qual destes é um fundamento da República, segundo o art. 1º da Constituição?',['Dignidade da pessoa humana','Livre mercado absoluto','Supremacia do Executivo','Hereditariedade do poder'],0,'O art. 1º, III, coloca a dignidade da pessoa humana entre os fundamentos da República.')
+ ]},
+ {id:'m2l2',n:'Direitos e remédios constitucionais',art:'4º',ex:[
+  match([['Habeas corpus','Protege a liberdade de locomoção'],['Mandado de segurança','Protege direito líquido e certo contra ato ilegal de autoridade'],['Habeas data','Acesso e correção de informações pessoais em bancos de dados públicos'],['Ação popular','Qualquer cidadão pede anulação de ato lesivo ao patrimônio público']],'São os remédios constitucionais: ações que garantem o exercício de direitos fundamentais (CF, art. 5º, LXVIII a LXXIII).'),
+  mc('Qual remédio constitucional é o mais indicado?',['Habeas corpus','Habeas data','Ação popular','Mandado de injunção'],0,'O habeas corpus protege a liberdade de ir e vir contra prisão ilegal ou ameaça a ela.','Pedro foi preso sem ordem judicial e sem estar em flagrante delito.'),
+  tf('Os direitos fundamentais são absolutos e nunca podem sofrer limitação.',false,'Falso. Eles podem entrar em conflito entre si (liberdade de expressão e honra, por exemplo), e o intérprete precisa ponderar.'),
+  sort('Direito individual ou direito social?',['Individuais (art. 5º)','Sociais (art. 6º)'],[['Liberdade de expressão',0],['Inviolabilidade do domicílio',0],['Educação',1],['Saúde',1],['Moradia',1],['Direito de ir e vir',0]],'Os direitos individuais protegem a pessoa contra abusos. Os sociais, previstos no art. 6º, exigem ações do Estado, como educação, saúde e moradia.'),
+  mc('Qual a função principal do STJ?',['Uniformizar a interpretação da lei federal','Guardar a Constituição','Julgar apenas crimes militares','Elaborar leis'],0,'O STJ uniformiza a interpretação da lei federal. O STF guarda a Constituição. Os TJs são tribunais estaduais que julgam, em regra, recursos de decisões de primeiro grau.'),
+  fill('Ninguém será privado da liberdade ou de seus bens sem o devido processo ___.',['legal','social','civil','penal'],'legal','É a cláusula do devido processo legal (CF, art. 5º, LIV).'),
+  tf('A prática do racismo é crime inafiançável e imprescritível.',true,'Verdadeiro (CF, art. 5º, XLII).')
+ ]}
+]},
+{id:'m3',h:172,t:'Direito Civil',s:'Contratos, família e propriedade',
+ res:['Livro: Manual de Direito Civil, de Flávio Tartuce','YouTube: canal do Professor Flávio Tartuce','Código Civil de 2002 em planalto.gov.br'],
+ ls:[
+ {id:'m3l1',n:'Pessoas e capacidade',art:'5º',ex:[
+  mc('Quando começa a personalidade civil da pessoa natural?',['Na concepção','No nascimento com vida','Aos 18 anos','No registro em cartório'],1,'O art. 2º do Código Civil diz que a personalidade começa do nascimento com vida, mas a lei protege desde a concepção os direitos do nascituro.'),
+  match([['Pessoa natural','O ser humano'],['Pessoa jurídica','Entidade com personalidade própria, como empresas e associações'],['Nascituro','Já concebido, mas ainda não nascido'],['Capacidade civil','Aptidão para exercer pessoalmente os atos da vida civil']],'Esses são os conceitos de base do Código Civil sobre quem pode ter direitos e deveres.'),
+  mc('Com que idade, em regra, se adquire a plena capacidade civil?',['16 anos','18 anos','21 anos','25 anos'],1,'Aos 18 anos termina a menoridade (CC, art. 5º).'),
+  tf('Uma empresa pode ter direitos e assumir obrigações em nome próprio.',true,'Verdadeiro. A pessoa jurídica tem personalidade própria, separada da dos sócios.'),
+  mc('Como o Código Civil classifica quem tem menos de 16 anos?',['Plenamente capaz','Relativamente incapaz','Absolutamente incapaz','Capaz para contratos'],2,'Os menores de 16 anos são absolutamente incapazes e são representados por pais ou responsáveis (CC, art. 3º).'),
+  fill('Entre 16 e 18 anos, a pessoa é ___ incapaz: pode praticar certos atos, desde que assistida.',['relativamente','absolutamente','plenamente','totalmente'],'relativamente','A incapacidade relativa exige assistência (CC, art. 4º, I).'),
+  sort('Pessoa natural ou pessoa jurídica?',['Pessoa natural','Pessoa jurídica'],[['Maria da Silva',0],['Padaria Pão Quente Ltda.',1],['Associação de Moradores',1],['Um bebê recém-nascido',0],['Fundação Universitária',1],['João, 40 anos',0]],'Pessoa natural é o ser humano. Empresas, associações e fundações são pessoas jurídicas.')
+ ]},
+ {id:'m3l2',n:'Contratos e responsabilidade civil',art:'6º',ex:[
+  order('Coloque as etapas de formação de um contrato em ordem.',['Uma parte faz a proposta','A outra parte aceita','O contrato está formado','As partes cumprem suas obrigações'],'O contrato nasce do encontro entre proposta e aceitação. O cumprimento vem depois e, se faltar, pode gerar cobrança, rescisão ou indenização.'),
+  mc('Quais são os requisitos de validade do negócio jurídico (CC, art. 104)?',['Agente capaz, objeto lícito e forma prescrita ou não proibida em lei','Assinatura de advogado e registro em cartório','Duas testemunhas e firma reconhecida','Pagamento antecipado e prazo de 30 dias'],0,'Sem agente capaz, objeto lícito, possível e determinável, e forma adequada, o negócio pode ser anulado ou ser nulo.'),
+  tf('Em regra, um contrato verbal pode ser válido.',true,'Verdadeiro. Vale a liberdade de forma (CC, art. 107), exceto quando a lei exige forma especial, como na compra de imóvel.'),
+  mc('Isso pode gerar o dever de:',['Indenizar o prejuízo','Nada, pois foi sem querer','Cumprir pena de prisão obrigatoriamente','Apenas pedir desculpas'],0,'Quem causa dano a outro por ação ou omissão culposa comete ato ilícito e fica obrigado a repará-lo (CC, arts. 186 e 927).','Ao dar ré, João bate no carro de Ana por descuido e causa prejuízo.'),
+  match([['Dano material','Prejuízo financeiro, como o conserto do carro'],['Dano moral','Ofensa a direitos da personalidade, como honra e dignidade'],['Dano emergente','O que a pessoa efetivamente perdeu'],['Lucros cessantes','O que a pessoa razoavelmente deixou de ganhar']],'A indenização pode cobrir o que se perdeu (dano emergente) e o que se deixou de ganhar (lucros cessantes), além do dano moral.'),
+  fill('Quem causa dano a outra pessoa por ato ilícito fica obrigado a ___ o prejuízo.',['reparar','ignorar','transferir','ocultar'],'reparar','É a base da responsabilidade civil: reparar o dano causado.'),
+  mc('Havendo herdeiros necessários (filhos, pais ou cônjuge), até quanto do patrimônio a pessoa pode deixar livremente em testamento?',['Um décimo','Um quarto','Metade','Tudo'],2,'A legítima, reservada aos herdeiros necessários, corresponde à metade da herança (CC, art. 1.846).')
+ ]}
+]},
+{id:'m4',h:28,t:'Direito do Consumidor',s:'O CDC e seus direitos no dia a dia',
+ res:['Lei 8.078/1990 (CDC) em planalto.gov.br, leitura direta recomendada','YouTube: canal Consumidor Moderno','Procon-SP: guias práticos gratuitos'],
+ ls:[
+ {id:'m4l1',n:'Quem é consumidor',art:'7º',ex:[
+  mc('Qual lei é o Código de Defesa do Consumidor?',['Lei 8.078/1990','Lei 10.406/2002','Lei 9.605/1998','Lei 13.709/2018'],0,'O CDC é a Lei 8.078, de 11 de setembro de 1990.'),
+  mc('Consumidor é quem adquire produto ou serviço como:',['Destinatário final','Revendedor','Fabricante','Importador'],0,'O art. 2º do CDC define consumidor como a pessoa que adquire ou utiliza produto ou serviço como destinatário final.'),
+  tf('O CDC reconhece o consumidor como a parte vulnerável da relação de consumo.',true,'Verdadeiro (CDC, art. 4º, I). A lei existe justamente para compensar essa desigualdade.'),
+  match([['Fornecedor','Quem oferece produtos ou serviços no mercado'],['Produto','Qualquer bem, móvel ou imóvel, material ou imaterial'],['Serviço','Atividade fornecida no mercado mediante remuneração'],['Vulnerabilidade','Reconhecimento de que o consumidor é a parte mais frágil']],'São os conceitos centrais do CDC (arts. 2º a 4º).'),
+  mc('Em quantos dias você pode desistir da compra, sem precisar explicar o motivo?',['3 dias','7 dias','15 dias','30 dias'],1,'O direito de arrependimento vale 7 dias, contados da assinatura ou do recebimento (CDC, art. 49).','Você comprou um fone de ouvido pela internet.'),
+  fill('O direito de arrependimento vale para compras feitas ___ do estabelecimento comercial, como internet ou telefone.',['fora','dentro','antes','depois'],'fora','Como o consumidor não pôde ver o produto pessoalmente, a lei dá 7 dias para desistir (CDC, art. 49).'),
+  tf('Para exercer o direito de arrependimento, o consumidor precisa explicar o motivo.',false,'Falso. Não é preciso justificar, e os valores pagos devem ser devolvidos.')
+ ]},
+ {id:'m4l2',n:'Defeitos e práticas abusivas',art:'8º',ex:[
+  sort('Vício do produto ou defeito que causa dano?',['Vício (o produto falha)','Defeito (causa acidente)'],[['Celular que não liga',0],['Bateria que explode e queima o usuário',1],['Geladeira que não gela',0],['Liquidificador com lâmina solta que fere',1],['TV com resolução inferior à anunciada',0],['Cadeira que quebra e machuca',1]],'Vício é falha de qualidade ou quantidade que torna o produto impróprio ou diminui seu valor. Defeito (fato do produto) é falha de segurança que causa dano ao consumidor.'),
+  mc('Em regra, quanto tempo o fornecedor tem para consertar o vício antes de você exigir troca, abatimento ou devolução do dinheiro?',['7 dias','15 dias','30 dias','60 dias'],2,'O prazo é de 30 dias (CDC, art. 18, §1º). Depois dele, o consumidor escolhe entre troca, devolução ou abatimento.'),
+  tf('A propaganda enganosa é proibida pelo CDC.',true,'Verdadeiro. Publicidade enganosa ou abusiva é proibida (CDC, art. 37).'),
+  mc('Qual destas é uma prática abusiva?',['Enviar produto ou serviço sem pedido prévio do consumidor','Informar o preço na etiqueta','Dar desconto para pagamento à vista','Oferecer garantia além da legal'],0,'Enviar produto ou serviço sem solicitação é prática abusiva (CDC, art. 39, III), e a pessoa não é obrigada a pagar.'),
+  mc('Em produtos duráveis, qual o prazo para reclamar de vício aparente?',['30 dias','60 dias','90 dias','180 dias'],2,'O prazo é de 90 dias para duráveis e 30 dias para não duráveis, contados da entrega ou do término do serviço (CDC, art. 26).'),
+  match([['Procon','Órgão de defesa do consumidor que recebe reclamações'],['Juizado Especial Cível','Resolve causas de menor complexidade, até 40 salários mínimos'],['Consumidor.gov.br','Plataforma pública para negociar com a empresa'],['Inversão do ônus da prova','O fornecedor pode ter de provar que não errou']],'Você pode tentar a solução direta com a empresa, reclamar no Procon e, se preciso, ir ao Juizado.'),
+  fill('Quando é difícil para o consumidor provar o que alegou, o juiz pode determinar a ___ do ônus da prova.',['inversão','extinção','prescrição','divisão'],'inversão','Se o consumidor for hipossuficiente ou a alegação for verossímil, o juiz pode inverter o ônus da prova (CDC, art. 6º, VIII).')
+ ]}
+]},
+{id:'m5',h:350,t:'Direito Penal',s:'Crimes, penas e processo penal',
+ res:['Livro: Manual de Direito Penal, de Rogério Sanches Cunha','YouTube: Direito Sem Aperreio, série de penal','Código Penal em planalto.gov.br'],
+ ls:[
+ {id:'m5l1',n:'O que é crime',art:'9º',ex:[
+  mc('Pela teoria mais usada no Brasil, crime é um fato:',['Típico, ilícito e culpável','Apenas moralmente reprovável','Somente violento','Praticado por maior de 21 anos'],0,'Para a teoria tripartida, o crime exige tipicidade, ilicitude e culpabilidade.'),
+  order('Coloque na ordem em que o crime costuma ser analisado.',['Conduta prevista em lei (fato típico)','Ausência de justificativa (ilicitude)','Reprovabilidade do agente (culpabilidade)','Aplicação da pena'],'Primeiro se vê se a conduta está descrita em lei, depois se não há justificativa e, por fim, se o agente pode ser responsabilizado.'),
+  match([['Dolo','Intenção de produzir o resultado ou aceitar o risco'],['Culpa','Resultado causado por imprudência, negligência ou imperícia'],['Tentativa','Crime iniciado, mas não concluído por razões alheias à vontade'],['Consumação','Todos os elementos do crime se realizaram']],'Dolo e culpa são as duas formas de a conduta ser atribuída ao agente. Tentativa e consumação indicam até que ponto o crime avançou.'),
+  tf('Não há crime sem lei anterior que o defina.',true,'Verdadeiro (CF, art. 5º, XXXIX, e CP, art. 1º). É o princípio da legalidade.'),
+  mc('Nessa situação, houve:',['Dolo','Culpa','Legítima defesa','Nenhuma responsabilidade possível'],1,'Não houve intenção de atropelar, mas houve descuido e quebra do dever de cuidado, o que caracteriza culpa (negligência ou imprudência).','Lucas dirige distraído com o celular e atropela um pedestre, sem querer.'),
+  mc('Na legítima defesa, a pessoa:',['Repele injusta agressão atual ou iminente com moderação, usando os meios necessários','Pode retribuir qualquer ofensa depois que ela passou','Pode usar a força máxima em qualquer situação','Age para se vingar'],0,'Legítima defesa exige agressão injusta, atual ou iminente, e reação moderada com meios necessários (CP, art. 25). Ela exclui a ilicitude.'),
+  fill('Quem pratica o fato em estado de ___, para salvar de perigo atual direito próprio ou alheio que não provocou, não comete crime.',['necessidade','vingança','dúvida','pressa'],'necessidade','É o estado de necessidade, que também exclui a ilicitude (CP, art. 24).')
+ ]},
+ {id:'m5l2',n:'Penas e processo penal',art:'10º',ex:[
+  match([['Reclusão','Pena mais grave, pode começar em regime fechado'],['Detenção','Em regra, começa em regime semiaberto ou aberto'],['Multa','Pena em dinheiro, paga ao fundo penitenciário'],['Restritiva de direitos','Alternativa à prisão, como prestar serviço à comunidade']],'O Código Penal prevê penas privativas de liberdade (reclusão e detenção), restritivas de direitos e multa.'),
+  order('Coloque as fases do processo penal em ordem.',['O fato é investigado (inquérito policial)','O Ministério Público oferece a denúncia','O juiz recebe a denúncia e há defesa e provas','Sentença do juiz','Possibilidade de recurso'],'Em linhas gerais: investigação, denúncia, instrução com contraditório e ampla defesa, sentença e recurso.'),
+  tf('Todo acusado é presumido inocente até o trânsito em julgado da sentença condenatória.',true,'Verdadeiro (CF, art. 5º, LVII). É a presunção de inocência.'),
+  mc('Quem, em regra, oferece a denúncia nos crimes de ação penal pública?',['O Ministério Público','A Polícia Militar','O juiz','A vítima, sempre'],0,'Nos crimes de ação penal pública, quem acusa é o Ministério Público.'),
+  sort('Contra o patrimônio ou contra a pessoa?',['Contra o patrimônio','Contra a pessoa'],[['Furto',0],['Homicídio',1],['Roubo',0],['Lesão corporal',1],['Estelionato',0],['Calúnia',1]],'Furto, roubo e estelionato atingem o patrimônio. Homicídio, lesão corporal e calúnia (crime contra a honra) estão no título dos crimes contra a pessoa.'),
+  mc('Qual a diferença entre furto e roubo?',['No roubo há violência ou grave ameaça contra a pessoa','O furto só ocorre à noite','O roubo só vale para objetos caros','Não existe diferença'],0,'No furto a coisa é subtraída sem violência. No roubo, há grave ameaça ou violência (CP, arts. 155 e 157).'),
+  fill('O preso tem direito de permanecer ___, e isso não pode ser usado contra ele.',['calado','escondido','ausente','anônimo'],'calado','É o direito ao silêncio (CF, art. 5º, LXIII), ligado ao direito de não produzir prova contra si.')
+ ]}
+]},
+{id:'m6',h:270,t:'Direito do Trabalho',s:'CLT e direitos trabalhistas',
+ res:['Livro: Curso de Direito do Trabalho, de Maurício Godinho Delgado','YouTube: canal Advogado Trabalhista','CLT em planalto.gov.br'],
+ ls:[
+ {id:'m6l1',n:'Vínculo e direitos básicos',art:'11º',ex:[
+  mc('Quais requisitos caracterizam o vínculo de emprego na CLT?',['Pessoa física, pessoalidade, não eventualidade, subordinação e onerosidade','Apenas contrato escrito','Apenas carteira assinada','Trabalho em empresa grande'],0,'O vínculo existe quando esses requisitos aparecem na prática (CLT, arts. 2º e 3º), mesmo sem registro em carteira.'),
+  match([['Pessoalidade','O próprio empregado faz o trabalho'],['Subordinação','Segue ordens e direção do empregador'],['Onerosidade','Há pagamento (salário) pelo trabalho'],['Não eventualidade','Trabalho prestado com continuidade']],'São os elementos que a Justiça do Trabalho analisa para reconhecer o vínculo.'),
+  tf('Para haver vínculo de emprego é obrigatório um contrato escrito.',false,'Falso. O contrato de trabalho pode ser tácito ou verbal. Vale a realidade dos fatos.'),
+  mc('Qual a duração normal máxima do trabalho segundo a Constituição?',['6 horas por dia e 30 por semana','8 horas por dia e 44 por semana','10 horas por dia e 50 por semana','12 horas por dia e 60 por semana'],1,'A regra geral é de até 8 horas diárias e 44 semanais (CF, art. 7º, XIII).'),
+  mc('Qual o adicional mínimo da hora extra?',['20%','30%','50%','100%'],2,'A hora extra deve ser paga com acréscimo de, no mínimo, 50% (CF, art. 7º, XVI).'),
+  fill('Depois de 12 meses de trabalho, o empregado tem direito, em regra, a ___ dias de férias, com acréscimo de um terço.',['15','20','30','45'],'30','Essa é a regra geral (CF, art. 7º, XVII, e CLT, art. 130). O número de dias pode diminuir se houver muitas faltas injustificadas.'),
+  mc('O FGTS é depositado mensalmente pelo empregador. Qual o percentual do salário?',['2%','5%','8%','11%'],2,'O depósito é de 8% do salário (Lei 8.036/1990).')
+ ]},
+ {id:'m6l2',n:'Demissão e Justiça do Trabalho',art:'12º',ex:[
+  match([['Justa causa','Demissão por falta grave do empregado'],['Sem justa causa','O empregador dispensa sem falta grave do empregado'],['Pedido de demissão','O empregado decide sair'],['Aviso prévio','Comunicação antecipada do fim do contrato']],'A forma de término do contrato muda as verbas a que o empregado tem direito.'),
+  tf('Quem pede demissão tem direito à multa de 40% do FGTS.',false,'Falso. A multa de 40% é devida na dispensa sem justa causa pelo empregador.'),
+  mc('Qual o prazo para ajuizar ação trabalhista depois do fim do contrato?',['6 meses','1 ano','2 anos','5 anos'],2,'O prazo é de 2 anos após o fim do contrato, podendo-se cobrar direitos dos 5 últimos anos (CF, art. 7º, XXIX).'),
+  mc('Essa situação pode ser caracterizada como:',['Assédio moral','Poder normal de direção','Banco de horas','Justa causa do empregado'],0,'Humilhações repetidas e abuso de poder pelo superior podem configurar assédio moral e gerar indenização.','Ana sofre humilhações constantes do chefe diante da equipe.'),
+  tf('Horas extras habituais podem refletir em outras verbas, como férias e 13º salário.',true,'Verdadeiro. São os chamados reflexos das horas extras habituais.'),
+  mc('A Justiça do Trabalho julga, em regra, conflitos:',['Decorrentes da relação de trabalho, como entre empregado e empregador','Apenas crimes cometidos no trabalho','Somente questões de aposentadoria','Apenas contratos de aluguel'],0,'Sua competência alcança as ações oriundas da relação de trabalho (CF, art. 114).'),
+  fill('O 13º salário é pago em duas parcelas: a primeira até 30 de ___ e a segunda até 20 de dezembro.',['novembro','outubro','setembro','janeiro'],'novembro','É a regra da Lei 4.090/1962 e da Lei 4.749/1965.')
+ ]}
+]},
+{id:'m7',h:305,t:'Tópicos de aprofundamento',s:'Digital, tributário, ambiental e empresarial',
+ res:['Digital: LGPD, crimes cibernéticos e Marco Civil da Internet','Tributário: IR, ICMS, ISS, IPTU, IPVA e Receita Federal','Ambiental: Código Florestal e Lei 9.605/98','Empresarial: MEI, LTDA, SA, falência e recuperação judicial'],
+ ls:[
+ {id:'m7l1',n:'Direito digital',art:'13º',ex:[
+  mc('O que é a LGPD?',['Lei Geral de Proteção de Dados (Lei 13.709/2018)','Lei Geral de Processos Digitais','Lei de Governança Pública Digital','Lista Geral de Pessoas Devedoras'],0,'A LGPD regula o tratamento de dados pessoais por empresas e órgãos públicos.'),
+  match([['Titular','A pessoa a quem os dados se referem'],['Controlador','Quem decide como os dados são tratados'],['Operador','Quem trata os dados em nome do controlador'],['ANPD','Autoridade que fiscaliza a LGPD']],'São os agentes e figuras centrais da LGPD.'),
+  tf('Dados sobre saúde ou religião são considerados dados pessoais sensíveis.',true,'Verdadeiro. Dados sensíveis têm proteção reforçada na LGPD (art. 5º, II).'),
+  mc('Qual destes é princípio do Marco Civil da Internet (Lei 12.965/2014)?',['Neutralidade da rede','Censura prévia','Vigilância irrestrita','Venda livre de dados pessoais'],0,'O Marco Civil protege a neutralidade da rede, a liberdade de expressão e a privacidade.'),
+  tf('Invadir dispositivo informático alheio para obter dados é crime no Brasil.',true,'Verdadeiro. A Lei 12.737/2012 criou o art. 154-A do Código Penal.')
+ ]},
+ {id:'m7l2',n:'Direito tributário',art:'14º',ex:[
+  match([['IR','Imposto federal sobre a renda'],['ICMS','Imposto estadual sobre circulação de mercadorias'],['ISS','Imposto municipal sobre serviços'],['IPTU','Imposto municipal sobre imóvel urbano'],['IPVA','Imposto estadual sobre veículos']],'Cada ente (União, estados e municípios) recebe da Constituição a competência para instituir certos tributos.'),
+  mc('Qual a diferença básica entre imposto e taxa?',['Taxa remunera serviço público específico ou poder de polícia; imposto não tem contraprestação direta','Imposto é voluntário e taxa é obrigatória','Taxa só existe para empresas','Não há diferença'],0,'O imposto não está ligado a uma atividade estatal específica. A taxa se vincula a serviço público específico e divisível ou ao exercício do poder de polícia.'),
+  tf('Nenhum tributo pode ser cobrado sem lei que o estabeleça.',true,'Verdadeiro. É o princípio da legalidade tributária (CF, art. 150, I).'),
+  sort('Qual ente cobra o imposto?',['União','Estado','Município'],[['IR',0],['ICMS',1],['ISS',2],['IPTU',2],['IPVA',1],['IPI',0]],'IR e IPI são federais, ICMS e IPVA são estaduais, ISS e IPTU são municipais.'),
+  mc('A Receita Federal administra principalmente:',['Tributos federais','Impostos municipais','Multas de trânsito','Taxas condominiais'],0,'A Receita Federal do Brasil administra tributos federais, como o Imposto de Renda.')
+ ]},
+ {id:'m7l3',n:'Direito ambiental',art:'15º',ex:[
+  mc('Qual artigo da Constituição garante o meio ambiente ecologicamente equilibrado como direito de todos?',['Art. 5º','Art. 225','Art. 170','Art. 37'],1,'O art. 225 da Constituição trata do meio ambiente e impõe ao poder público e à coletividade o dever de defendê-lo.'),
+  tf('A responsabilidade civil por dano ambiental independe de culpa.',true,'Verdadeiro. A responsabilidade é objetiva (Lei 6.938/1981, art. 14, §1º): basta o dano e o nexo com a atividade.'),
+  mc('A Lei de Crimes Ambientais é a:',['Lei 9.605/1998','Lei 8.078/1990','Lei 11.101/2005','Lei 12.965/2014'],0,'A Lei 9.605/1998 prevê crimes e infrações administrativas contra o meio ambiente.'),
+  mc('O Código Florestal exige que o proprietário rural mantenha uma área protegida chamada:',['Reserva Legal','Zona Franca','Área Comum','Reserva Técnica'],0,'A Reserva Legal é a porcentagem do imóvel rural que deve ser preservada com vegetação nativa (Lei 12.651/2012).'),
+  tf('Pessoas jurídicas podem ser responsabilizadas penalmente por crimes ambientais.',true,'Verdadeiro (CF, art. 225, §3º, e Lei 9.605/1998, art. 3º). É uma exceção no direito penal brasileiro.')
+ ]},
+ {id:'m7l4',n:'Direito empresarial',art:'16º',ex:[
+  match([['MEI','Formalização simples para pequeno empreendedor individual'],['LTDA','Sociedade limitada, com responsabilidade limitada dos sócios em regra'],['SA','Sociedade anônima, com capital dividido em ações'],['Falência','Execução coletiva para pagar credores de empresa insolvente']],'Cada formato tem regras próprias sobre sócios, capital e responsabilidade.'),
+  tf('Na sociedade limitada, o patrimônio pessoal dos sócios é, em regra, separado do da empresa.',true,'Verdadeiro, em regra. Há exceções, como a desconsideração da personalidade jurídica em casos de abuso.'),
+  mc('A recuperação judicial serve principalmente para:',['Permitir que a empresa em crise negocie com credores e continue funcionando','Encerrar a empresa de imediato','Isentar a empresa de todas as dívidas','Transferir a empresa ao Estado'],0,'A Lei 11.101/2005 busca superar a crise financeira, manter empregos e preservar a atividade.'),
+  mc('Em qual tipo de sociedade o capital é dividido em ações?',['Sociedade anônima','MEI','Sociedade simples','Empresário individual'],0,'A sociedade anônima tem capital dividido em ações, com a responsabilidade do acionista limitada ao preço de emissão das ações.'),
+  fill('Quem exerce profissionalmente atividade econômica organizada para produzir ou circular bens e serviços é o ___.',['empresário','consumidor','herdeiro','nascituro'],'empresário','É a definição do art. 966 do Código Civil.')
+ ]}
+]}
+];
+const ROM=['I','II','III','IV','V','VI','VII'];
+const LESSONS=[];
+MODS.forEach((m,mi)=>{m.i=mi;m.ls.forEach((l,li)=>{l.mod=m;l.li=li;l.ex.forEach((e,ei)=>{e.id=l.id+':'+ei;e.lesson=l;});LESSONS.push(l);});});
+const EXMAP={};LESSONS.forEach(l=>l.ex.forEach(e=>EXMAP[e.id]=e));
+const RANKS=[[0,'Curioso'],[100,'Calouro'],[300,'Estagiário'],[600,'Bacharel'],[1000,'Advogado'],[1500,'Procurador'],[2200,'Desembargador'],[3000,'Ministro']];
+
+/* ------------------------------------------------------------------ estado e salvamento */
+const $=s=>document.querySelector(s);
+const LS_KEY='trilha-direito-v2',LS_AUTH='trilha-auth-v1',LS_DEV='trilha-device-v1',LS_OWNER='trilha-owner-v1',LS_BANNER='trilha-banner-off';
+const CFG=window.TRILHA_CONFIG||{};
+const SB_URL=String(CFG.SUPABASE_URL||'').replace(/\/+$/,''),SB_KEY=String(CFG.SUPABASE_ANON_KEY||'');
+const SYNC_ON=!!(SB_URL&&SB_KEY);
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;}
+const DEV=(()=>{let d=store(LS_DEV);if(!d){d=Math.random().toString(36).slice(2,10);store(LS_DEV,d);}return d;})();
+
+/* Estado: contadores por aparelho e carimbos de tempo, para que a mesclagem nunca perca progresso. */
+const BASEK=['v','epoch','t','xpd','accd','days','done','ev','read'];
+const fresh=()=>({v:2,epoch:0,t:0,xpd:{},accd:{},days:[],done:{},ev:{},read:{},xp:0,acc:{c:0,t:0},missed:{}});
+function derive(s){
+  s.xp=Object.values(s.xpd).reduce((a,b)=>a+b,0);
+  const a={c:0,t:0};Object.values(s.accd).forEach(x=>{a.c+=x.c;a.t+=x.t;});s.acc=a;
+  const m={};for(const id in s.ev){if(s.ev[id][0]>s.ev[id][1])m[id]=1;}s.missed=m;return s;
+}
+const baseOf=s=>{const o={};BASEK.forEach(k=>o[k]=s[k]);return o;};
+function norm(d){const s=Object.assign(fresh(),d&&typeof d==='object'?d:{});const f=fresh();BASEK.forEach(k=>{if(s[k]==null)s[k]=f[k];});return derive(s);}
+const canon=o=>Array.isArray(o)?'['+o.map(canon).join(',')+']':(o&&typeof o==='object'?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}':JSON.stringify(o));
+const sig=s=>{const b=baseOf(s);delete b.t;return canon(b);};
+const maxMap=(a,b)=>{const o={};new Set([...Object.keys(a||{}),...Object.keys(b||{})]).forEach(k=>{o[k]=Math.max((a||{})[k]||0,(b||{})[k]||0);});return o;};
+function mergeState(a,b){
+  a=norm(a);b=norm(b);
+  if(a.epoch!==b.epoch)return a.epoch>b.epoch?a:b;
+  const o=fresh();o.epoch=a.epoch;o.t=Math.max(a.t,b.t);o.xpd=maxMap(a.xpd,b.xpd);
+  new Set([...Object.keys(a.accd),...Object.keys(b.accd)]).forEach(k=>{const x=a.accd[k]||{c:0,t:0},y=b.accd[k]||{c:0,t:0};o.accd[k]={c:Math.max(x.c,y.c),t:Math.max(x.t,y.t)};});
+  o.days=[...new Set([...a.days,...b.days])].sort();
+  new Set([...Object.keys(a.done),...Object.keys(b.done)]).forEach(k=>{const x=a.done[k]||{n:0,best:0},y=b.done[k]||{n:0,best:0};o.done[k]={n:Math.max(x.n,y.n),best:Math.max(x.best,y.best)};});
+  new Set([...Object.keys(a.ev),...Object.keys(b.ev)]).forEach(k=>{const x=a.ev[k]||[0,0],y=b.ev[k]||[0,0];o.ev[k]=[Math.max(x[0],y[0]),Math.max(x[1],y[1])];});
+  new Set([...Object.keys(a.read),...Object.keys(b.read)]).forEach(k=>{const x=a.read[k]||0,y=b.read[k]||0;o.read[k]=Math.abs(x)>=Math.abs(y)?x:y;});
+  return derive(o);
+}
+let S=(()=>{try{return norm(JSON.parse(store(LS_KEY)||'null'));}catch(e){return norm(null);}})();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function persist(){S.t=Date.now();store(LS_KEY,JSON.stringify(baseOf(S)));queueSync();}
+function addXp(n){S.xpd[DEV]=(S.xpd[DEV]||0)+n;derive(S);}
+function addAcc(ok){const a=S.accd[DEV]||(S.accd[DEV]={c:0,t:0});a.t++;if(ok)a.c++;derive(S);}
+function markMiss(id){const e=S.ev[id]||(S.ev[id]=[0,0]);e[0]=Math.max(Date.now(),e[1]+1);derive(S);}
+function markOk(id){const e=S.ev[id];if(!e||e[0]<=e[1])return;e[1]=Math.max(Date.now(),e[0]+1);derive(S);}
+const isRead=id=>(S.read[id]||0)>0;
+function resetAll(){S=fresh();S.epoch=Date.now();derive(S);persist();}
+
+/* ------------------------------------------------------------------ conta e sincronização (Supabase via REST) */
+let auth=null;try{auth=JSON.parse(store(LS_AUTH)||'null');}catch(e){}
+const SY={state:SYNC_ON?(auth?'idle':'out'):'off',last:0,err:'',busy:false,again:false,timer:null};
+async function sb(path,o={}){
+  const hd=Object.assign({apikey:SB_KEY},o.headers||{});
+  if(o.body!==undefined)hd['Content-Type']='application/json';
+  if(o.token)hd.Authorization='Bearer '+o.token;
+  const r=await fetch(SB_URL+path,{method:o.method||'GET',headers:hd,body:o.body!==undefined?JSON.stringify(o.body):undefined});
+  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null;}catch(e){}
+  if(!r.ok){const er=new Error((j&&(j.msg||j.error_description||j.message||j.error))||('Erro '+r.status));er.status=r.status;er.code=j&&(j.error_code||j.code);throw er;}
+  return j;
+}
+function setAuth(s){
+  auth={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:Math.floor(Date.now()/1000)+(s.expires_in||3600),user:{id:s.user.id,email:s.user.email}};
+  store(LS_AUTH,JSON.stringify(auth));
+}
+async function freshToken(){
+  if(!auth)throw new Error('Sem login');
+  if(auth.expires_at-60>Date.now()/1000)return auth.access_token;
+  try{const s=await sb('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:auth.refresh_token}});setAuth(s);}
+  catch(e){if(e.status===400||e.status===401||e.status===403){const x=new Error('Sessão expirada. Entre de novo.');x.expired=true;throw x;}throw e;}
+  return auth.access_token;
+}
+function errPt(e){
+  const m=String((e&&e.message)||e||'');
+  if(e instanceof TypeError||/failed to fetch|networkerror|load failed/i.test(m))return 'Sem conexão. Tente de novo quando estiver online.';
+  if(/invalid login credentials/i.test(m))return 'E-mail ou senha incorretos.';
+  if(/already registered|already been registered/i.test(m))return 'Este e-mail já tem conta. Use Entrar.';
+  if(/at least \d+ char|weak password|password should/i.test(m))return 'A senha precisa ter pelo menos 6 caracteres.';
+  if(/not confirmed/i.test(m))return 'Confirme seu e-mail pelo link que enviamos e tente de novo.';
+  if(/valid email|invalid format|unable to validate email/i.test(m))return 'Digite um e-mail válido.';
+  if(e&&e.status===429||/rate limit|too many/i.test(m))return 'Muitas tentativas. Aguarde um pouco e tente de novo.';
+  return m||'Algo deu errado. Tente de novo.';
+}
+function afterLogin(){
+  const prev=store(LS_OWNER);
+  if(prev&&prev!==auth.user.id){S=fresh();derive(S);store(LS_KEY,JSON.stringify(baseOf(S)));}
+  store(LS_OWNER,auth.user.id);
+  setSyncState('idle');refreshUI(true);syncNow();
+}
+async function signIn(email,pw){const s=await sb('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw}});setAuth(s);afterLogin();}
+async function signUp(email,pw){const s=await sb('/auth/v1/signup',{method:'POST',body:{email,password:pw}});if(s&&s.access_token&&s.user){setAuth(s);afterLogin();return true;}return false;}
+function signOut(){auth=null;store(LS_AUTH,null);setSyncState('out');refreshUI(true);}
+async function recoverPw(email){await sb('/auth/v1/recover',{method:'POST',body:{email}});}
+async function pull(){const tok=await freshToken();const rows=await sb('/rest/v1/progress?select=data&user_id=eq.'+encodeURIComponent(auth.user.id),{token:tok});return rows&&rows[0]?rows[0].data:null;}
+async function push(){
+  const tok=await freshToken();
+  await sb('/rest/v1/progress?on_conflict=user_id',{method:'POST',token:tok,headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{user_id:auth.user.id,data:baseOf(S),updated_at:new Date().toISOString()}});
+}
+function setSyncState(st,err){SY.state=st;SY.err=err||'';paintSyncCard();}
+async function syncNow(){
+  if(!SYNC_ON||!auth)return;
+  if(SY.busy){SY.again=true;return;}
+  SY.busy=true;setSyncState('syncing');
+  try{
+    const remote=await pull();
+    const before=sig(S);
+    const merged=remote?mergeState(S,remote):S;
+    const changed=sig(merged)!==before;
+    S=merged;if(changed)store(LS_KEY,JSON.stringify(baseOf(S)));
+    if(!remote||sig(S)!==sig(norm(remote)))await push();
+    SY.last=Date.now();setSyncState('ok');
+    if(changed)refreshUI(false);
+  }catch(e){
+    if(e&&e.expired){signOut();setSyncState('out','Sessão expirada. Entre de novo para continuar sincronizando.');}
+    else setSyncState((e instanceof TypeError||navigator.onLine===false)?'offline':'error',errPt(e));
+  }finally{SY.busy=false;if(SY.again){SY.again=false;setTimeout(syncNow,300);}}
+}
+function queueSync(){if(!SYNC_ON||!auth)return;clearTimeout(SY.timer);SY.timer=setTimeout(syncNow,2000);}
+function refreshUI(force){
+  paintTop();
+  const ae=document.activeElement;
+  if(!$('#lesson').hidden||document.querySelector('.modal'))return;
+  if(!force&&((ae&&ae.tagName==='INPUT')||(location.hash||'').startsWith('#aula-')))return;
+  route();
+}
+function ago(ts){const s=Math.round((Date.now()-ts)/1000);if(s<20)return 'agora';if(s<90)return 'há 1 minuto';if(s<3600)return 'há '+Math.round(s/60)+' minutos';if(s<7200)return 'há 1 hora';return 'há '+Math.round(s/3600)+' horas';}
+function toast(msg){const t=h('div',{class:'toast',role:'status'},msg);document.body.append(t);setTimeout(()=>t.remove(),3200);}
+
+/* cartão de sincronização (aba Perfil) */
+function syncCardEl(){return h('div',{class:'card',id:'sync-card'});}
+function paintSyncCard(){
+  const c=$('#sync-card');if(!c)return;
+  const kids=[];
+  if(!SYNC_ON){
+    kids.push(h('p',null,'A sincronização não está configurada neste app.'),h('p',{class:'note'},'Seu progresso é salvo só neste aparelho. Veja o arquivo LEIAME para ligar a sincronização.'));
+  }else if(!auth){
+    kids.push(h('p',null,'Entre com seu e-mail para levar o progresso entre o celular, o tablet e a web. O que você já fez neste aparelho será enviado para a sua conta.'),
+      h('div',{class:'row-actions'},h('button',{class:'btn small',type:'button',onclick:()=>authModal('in')},'Entrar'),h('button',{class:'btn ghost small',type:'button',onclick:()=>authModal('up')},'Criar conta')));
+    if(SY.err)kids.push(h('p',{class:'note'},SY.err));
+  }else{
+    const st=SY.state;
+    const txt=st==='syncing'?'Sincronizando...':st==='ok'?'Sincronizado '+ago(SY.last):st==='offline'?'Sem conexão. Sincroniza quando a internet voltar.':st==='error'?'Não foi possível sincronizar: '+SY.err:'Pronto para sincronizar.';
+    kids.push(h('p',null,h('b',null,auth.user.email||'Conta')),h('p',{class:'note sy-'+st,style:'margin:4px 0 12px'},txt),
+      h('div',{class:'row-actions'},h('button',{class:'btn ghost small',type:'button',onclick:()=>{syncNow();}},'Sincronizar agora'),h('button',{class:'btn ghost small',type:'button',onclick:()=>{signOut();toast('Você saiu. O progresso continua salvo neste aparelho.');}},'Sair')));
+  }
+  c.replaceChildren(...kids);
+}
+function authModal(mode){
+  let m0=mode;
+  const m=h('div',{class:'modal',role:'dialog','aria-modal':'true','aria-labelledby':'au-t'});
+  const msg=h('p',{class:'form-msg',role:'alert'});
+  const em=h('input',{id:'au-email',class:'search',type:'email',autocomplete:'email',placeholder:'seu@email.com','aria-label':'E-mail',required:true,autocapitalize:'none'});
+  const pw=h('input',{id:'au-pw',class:'search',type:'password',autocomplete:'current-password',placeholder:'Senha (mínimo 6 caracteres)','aria-label':'Senha',required:true});
+  const title=h('h3',{id:'au-t'}),go=h('button',{class:'btn',type:'submit'}),sw=h('button',{class:'btn ghost small',type:'button'}),fg=h('button',{class:'linkbtn',type:'button'},'Esqueci a senha');
+  function paint(){title.textContent=m0==='in'?'Entrar':'Criar conta';go.textContent=m0==='in'?'Entrar':'Criar conta';sw.textContent=m0==='in'?'Ainda não tenho conta':'Já tenho conta';pw.autocomplete=m0==='in'?'current-password':'new-password';fg.hidden=m0!=='in';msg.textContent='';}
+  const form=h('form',{class:'box',onsubmit:async ev=>{
+    ev.preventDefault();go.disabled=true;msg.textContent='';
+    const e1=em.value.trim(),p1=pw.value;
+    try{
+      if(m0==='in'){await signIn(e1,p1);m.remove();toast('Você entrou. Sincronizando...');}
+      else{const ok=await signUp(e1,p1);if(ok){m.remove();toast('Conta criada. Sincronizando...');}else{msg.textContent='Enviamos um e-mail de confirmação. Confirme pelo link e depois entre.';m0='in';paint();msg.textContent='Enviamos um e-mail de confirmação. Confirme pelo link e depois entre.';}}
+    }catch(e){msg.textContent=errPt(e);}finally{go.disabled=false;}
+  }},title,em,pw,msg,go,sw,fg,h('button',{class:'btn ghost small',type:'button',onclick:()=>m.remove()},'Cancelar'));
+  sw.onclick=()=>{m0=m0==='in'?'up':'in';paint();};
+  fg.onclick=async()=>{const e1=em.value.trim();if(!e1){msg.textContent='Digite seu e-mail acima e toque de novo em “Esqueci a senha”.';return;}try{await recoverPw(e1);msg.textContent='Se este e-mail tiver conta, enviamos um link para criar uma nova senha.';}catch(e){msg.textContent=errPt(e);}};
+  m.append(form);paint();document.body.append(m);em.focus();
+}
+function newPwModal(token){
+  const m=h('div',{class:'modal',role:'dialog','aria-modal':'true'});
+  const msg=h('p',{class:'form-msg',role:'alert'});
+  const pw=h('input',{id:'np',class:'search',type:'password',autocomplete:'new-password',placeholder:'Nova senha (mínimo 6 caracteres)','aria-label':'Nova senha',required:true});
+  m.append(h('form',{class:'box',onsubmit:async ev=>{ev.preventDefault();msg.textContent='';
+    try{await sb('/auth/v1/user',{method:'PUT',token,body:{password:pw.value}});const u=await sb('/auth/v1/user',{token});await signIn(u.email,pw.value);m.remove();toast('Senha atualizada. Você entrou.');}
+    catch(e){msg.textContent=errPt(e);}}},h('h3',null,'Criar nova senha'),pw,msg,h('button',{class:'btn',type:'submit'},'Salvar senha'),h('button',{class:'btn ghost small',type:'button',onclick:()=>m.remove()},'Cancelar')));
+  document.body.append(m);pw.focus();
+}
+async function handleAuthHash(){
+  const hs=location.hash||'';if(!hs.includes('access_token='))return false;
+  const p=new URLSearchParams(hs.replace(/^#\/?/,''));
+  const tok=p.get('access_token'),type=p.get('type');
+  history.replaceState(null,'',location.pathname+location.search+'#perfil');route();
+  if(!SYNC_ON||!tok)return false;
+  try{
+    if(type==='recovery'){newPwModal(tok);return true;}
+    const u=await sb('/auth/v1/user',{token:tok});
+    setAuth({access_token:tok,refresh_token:p.get('refresh_token')||'',expires_in:Number(p.get('expires_in'))||3000,user:u});
+    afterLogin();toast('E-mail confirmado. Você entrou.');return true;
+  }catch(e){toast(errPt(e));return false;}
+}
+
+/* ------------------------------------------------------------------ helpers de estado */
+function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[0])i=k;});const cur=RANKS[i],nx=RANKS[i+1]||null;return{i,name:cur[1],min:cur[0],next:nx};}
+const lessonDone=l=>!!S.done[l.id];
+const modDone=m=>m.ls.every(lessonDone);
+function nextLesson(){return LESSONS.find(l=>!lessonDone(l))||null;}
+function missedList(){return Object.keys(S.missed).filter(id=>EXMAP[id]);}
+function paintTop(){
+  const x=$('#pill-xp'),d=$('#pill-days');
+  x.replaceChildren(icon('star'),fmt(S.xp));d.replaceChildren(icon('flame'),String(S.days.length));
+  x.setAttribute('aria-label',fmt(S.xp)+' pontos');d.setAttribute('aria-label',S.days.length+' dias de estudo');
+}
+
+/* ------------------------------------------------------------------ telas */
+const main=$('#main');
+function route(){
+  const r=(location.hash||'#trilha').slice(1);
+  const view=r.startsWith('aula-')?'estudar':(['trilha','estudar','revisao','perfil'].includes(r)?r:'trilha');
+  paintTop();
+  $('#nav').replaceChildren(
+    navItem('trilha','Trilha','path',view),navItem('estudar','Estudar','book',view),navItem('revisao','Revisão','review',view),navItem('perfil','Perfil','user',view));
+  if(r.startsWith('aula-')){viewAula(r.slice(5));return;}
+  ({trilha:viewHome,estudar:viewStudy,revisao:viewReview,perfil:viewProfile})[view]();
+}
+function navItem(id,label,ic,view){
+  const a=h('a',{href:'#'+id,'aria-current':view===id?'page':null},icon(ic),label);return a;
+}
+window.addEventListener('hashchange',()=>{if($('#lesson').hidden)route();});
+
+function viewHome(){
+  const nx=nextLesson();const started=S.xp>0||Object.keys(S.done).length>0;
+  let hero;
+  if(!started){
+    hero=h('section',{class:'hero'},h('div',{class:'art'},'Art. 1º'),
+      h('div',{class:'eyebrow'},'Para começar'),h('h2',null,'O que é direito, afinal?'),
+      h('p',{class:'sub'},'Parte do zero? Leia a aula, depois teste na lição. Sem meta diária e sem sequência para perder.'),
+      h('div',{class:'act'},h('a',{class:'btn block',href:'#aula-base'},'Começar pelo básico'),h('button',{class:'btn ghost block',style:'margin-top:10px',type:'button',onclick:()=>startLesson(LESSONS[0])},'Já sei o básico, ir aos exercícios')));
+  }else if(nx){
+    hero=h('section',{class:'hero'},h('div',{class:'art'},'Art. '+nx.art),
+      h('div',{class:'eyebrow'},'Continue de onde parou'),h('h2',null,nx.n),
+      h('p',{class:'sub'},'Título '+ROM[nx.mod.i]+' · '+nx.mod.t),
+      h('div',{class:'act'},h('button',{class:'btn block',onclick:()=>openLessonChoice(nx)},'Continuar')));
+  }else{
+    hero=h('section',{class:'hero'},h('div',{class:'art'},'Fim'),
+      h('div',{class:'eyebrow'},'Trilha concluída'),h('h2',null,'Você passou por todos os artigos.'),
+      h('p',{class:'sub'},'Refaça qualquer lição ou treine o que errou na aba Revisão.'),
+      h('div',{class:'act'},h('a',{class:'btn block',href:'#revisao'},'Ir para a revisão')));
+  }
+  const frag=[hero];
+  if(SYNC_ON&&!auth&&!store(LS_BANNER)){frag.unshift(h('div',{class:'card banner'},h('p',null,h('b',null,'Estude em qualquer aparelho.'),' Entre para salvar o progresso entre celular, tablet e web.'),h('div',{class:'row-actions'},h('button',{class:'btn small',type:'button',onclick:()=>authModal('in')},'Entrar ou criar conta'),h('button',{class:'btn ghost small',type:'button',onclick:e=>{store(LS_BANNER,'1');e.currentTarget.closest('.banner').remove();}},'Agora não'))));}
+  MODS.forEach(m=>{
+    const dn=m.ls.filter(lessonDone).length;
+    const offs=[0,38,0,-38];
+    const nodes=h('div',{class:'nodes'});
+    m.ls.forEach((l,k)=>{
+      const done=lessonDone(l),isNext=nx&&nx.id===l.id;
+      const best=done?S.done[l.id].best:0;
+      const btn=h('button',{class:'node'+(done?' done':'')+(isNext?' next':''),type:'button','aria-label':'Art. '+l.art+': '+l.n+(done?', concluída':''),onclick:()=>openLessonChoice(l)},
+        icon(done?'check':(isNext?'scale':'book')),done&&best===100?h('span',{class:'star'},icon('star')):null);
+      nodes.append(h('div',{class:'nodewrap'+(isNext?' next':''),style:'transform:translateX('+offs[k%4]+'px)'},
+        isNext?h('span',{class:'bubble'},'Começar'):null,btn,h('span',{class:'art'},'Art. '+l.art),h('span',{class:'nm'},l.n)));
+    });
+    frag.push(h('section',{class:'mod',style:'--h:'+m.h},
+      h('div',{class:'mod-head'},h('span',{class:'tit'},'Título '+ROM[m.i]),h('h2',null,m.t),h('p',null,m.s),
+        h('div',{class:'bar',role:'progressbar','aria-valuemin':0,'aria-valuemax':m.ls.length,'aria-valuenow':dn,'aria-label':'Progresso do título'},h('i',{style:'width:'+(100*dn/m.ls.length)+'%'}))),
+      nodes,
+      h('details',{class:'more'},h('summary',null,'Para aprofundar (do seu plano)'),h('ul',null,m.res.map(r=>h('li',null,r))))));
+  });
+  main.replaceChildren(...frag);
+}
+
+function viewReview(){
+  const ms=missedList();
+  const frag=[h('h1',{class:'h-page'},'Revisão'),h('p',{class:'lead'},'Treine o que errou e pratique quando bater a vontade. Cada acerto na revisão tira a questão da lista.')];
+  const acts=h('div',{class:'row-actions'});
+  const rb=h('button',{class:'btn',disabled:ms.length===0,onclick:()=>startReview(ms)},'Revisar erros ('+ms.length+')');
+  const pb=h('button',{class:'btn ghost',onclick:()=>startPractice()},'Prática aleatória');
+  acts.append(rb,pb);frag.push(acts);
+  if(ms.length===0){frag.push(h('div',{class:'empty card',style:'margin-top:16px'},Object.keys(S.done).length?'Nenhum erro pendente. Boa!':'Faça uma lição primeiro. Os erros aparecem aqui para você revisar depois.'));}
+  else{
+    const by={};ms.forEach(id=>{const l=EXMAP[id].lesson;by[l.id]=(by[l.id]||0)+1;});
+    frag.push(h('div',{class:'sec'},'Pendentes por lição'));
+    frag.push(h('div',{class:'rev-list'},Object.keys(by).map(lid=>{const l=LESSONS.find(x=>x.id===lid);return h('div',{class:'rev-row'},h('span',null,'Art. '+l.art+' · '+l.n),h('span',null,by[lid]+(by[lid]>1?' erros':' erro')));})));
+  }
+  main.replaceChildren(...frag);
+}
+
+const BADGES=[
+  ['Primeiro passo','Conclua uma lição','book',()=>Object.keys(S.done).length>=1],
+  ['Leitor curioso','Leia 5 aulas','book',()=>Object.keys(AULAS).filter(k=>isRead(k)).length>=5],
+  ['Lição perfeita','100% de acerto na primeira tentativa','star',()=>Object.values(S.done).some(d=>d.best===100)],
+  ['100 pontos','Chegue a 100 pontos','trophy',()=>S.xp>=100],
+  ['500 pontos','Chegue a 500 pontos','trophy',()=>S.xp>=500],
+  ['1.000 pontos','Chegue a 1.000 pontos','trophy',()=>S.xp>=1000],
+  ...MODS.map(m=>['Título '+ROM[m.i],m.t,'scale',()=>modDone(m)]),
+  ['Trilha completa','Conclua todas as lições','trophy',()=>LESSONS.every(lessonDone)]
+];
+function viewProfile(){
+  const r=rankOf(S.xp);const dn=LESSONS.filter(lessonDone).length;
+  const pct=r.next?Math.round(100*(S.xp-r.min)/(r.next[0]-r.min)):100;
+  const acc=S.acc.t?Math.round(100*S.acc.c/S.acc.t):0;
+  const earned=BADGES.filter(b=>b[3]()).length;
+  const frag=[
+    h('h1',{class:'h-page'},'Seu perfil'),
+    h('div',{class:'card rank'},h('span',{class:'eyebrow',style:'font:800 12px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)'},'Título atual'),
+      h('div',{class:'nm'},r.name),
+      h('div',{class:'meter',role:'progressbar','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':pct},h('i',{style:'width:'+pct+'%'})),
+      h('p',{class:'note',style:'margin:0'},r.next?fmt(r.next[0]-S.xp)+' pontos para '+r.next[1]:'Você chegou ao topo.')),
+    h('div',{class:'grid2'},
+      h('div',{class:'stat'},h('b',null,fmt(S.xp)),h('span',null,'Pontos')),
+      h('div',{class:'stat'},h('b',null,dn+' de '+LESSONS.length),h('span',null,'Lições concluídas')),
+      h('div',{class:'stat'},h('b',null,String(S.days.length)),h('span',null,'Dias estudados')),
+      h('div',{class:'stat'},h('b',null,S.acc.t?acc+'%':'—'),h('span',null,'Acerto na 1ª tentativa'))),
+    h('div',{class:'sec'},'Conquistas ('+earned+' de '+BADGES.length+')'),
+    h('div',{class:'badges'},BADGES.map(b=>{const on=b[3]();return h('div',{class:'bd '+(on?'on':'off')},h('span',{class:'ic'},icon(b[2])),h('div',null,h('b',null,b[0]),h('span',null,b[1])));})),
+    h('div',{class:'sec'},'Sincronização'),
+    syncCardEl(),
+    h('div',{class:'sec'},'Dados'),
+    h('p',{class:'note',style:'margin:0 0 10px'},'Zerar apaga o progresso deste aparelho e, se você estiver conectado, também o da sua conta.'),
+    h('button',{class:'btn ghost small',onclick:confirmReset},'Zerar progresso'),
+    h('p',{class:'note',style:'margin-top:22px'},'Conteúdo baseado no seu Plano de Estudo de Direito. As lições são material de estudo geral e não substituem orientação jurídica.')
+  ];
+  main.replaceChildren(...frag);paintSyncCard();
+}
+function confirmReset(){
+  const m=h('div',{class:'modal',role:'dialog','aria-modal':'true'},h('div',{class:'box'},
+    h('h3',null,'Zerar todo o progresso?'),h('p',null,'Pontos, lições concluídas e erros salvos serão apagados. Isso não pode ser desfeito.'),
+    h('button',{class:'btn bad',onclick:()=>{resetAll();m.remove();route();toast('Progresso zerado.');}},'Sim, zerar'),
+    h('button',{class:'btn ghost',onclick:()=>m.remove()},'Cancelar')));
+  document.body.append(m);m.querySelector('.btn.ghost').focus();
+}
+
+/* ------------------------------------------------------------------ exercícios */
+const KICK={mc:'Escolha a resposta',tf:'Verdadeiro ou falso?',fill:'Complete a frase',order:'Coloque na ordem',match:'Combine os pares',sort:'Classifique'};
+const R={};
+R.mc=(ex,api)=>{
+  const opts=(ex.fixed?ex.o.map((t,i)=>({t,ok:i===ex.a})):shuffle(ex.o.map((t,i)=>({t,ok:i===ex.a}))));
+  let sel=-1;
+  const btns=opts.map((o,i)=>h('button',{class:'opt',type:'button',onclick:()=>pick(i)},h('span',{class:'k'},String(i+1)),h('span',null,o.t)));
+  function pick(i){sel=i;btns.forEach((b,j)=>b.classList.toggle('sel',j===i));api.ready(true);}
+  const el=h('div',{class:'ex'},h('div',{class:'kicker'},ex.ctx?'Caso prático':(ex.kick||KICK.mc)),
+    ex.ctx?h('p',{class:'ctx'},ex.ctx):null,h('h2',{class:'q'},ex.q),h('div',{class:'opts'},btns));
+  return{el,
+    check(){btns.forEach((b,j)=>{b.disabled=true;b.classList.remove('sel');if(opts[j].ok)b.classList.add('right');else if(j===sel)b.classList.add('wrong');});
+      return{ok:opts[sel].ok,answer:ex.o[ex.a]};},
+    key(e){const n=Number(e.key);if(n>=1&&n<=btns.length&&!btns[0].disabled)pick(n-1);}};
+};
+R.tf=(ex,api)=>R.mc({q:ex.q,o:['Verdadeiro','Falso'],a:ex.a?0:1,fixed:true,kick:KICK.tf},api);
+R.fill=(ex,api)=>{
+  const bank=shuffle(ex.o);let sel=null,locked=false;
+  const slot=h('button',{class:'slot',type:'button','aria-label':'Lacuna',onclick:()=>{if(!locked&&sel!==null){sel=null;paint();}}});
+  const chips=bank.map((t,i)=>h('button',{class:'chip',type:'button',onclick:()=>{if(locked)return;sel=sel===i?null:i;paint();}},t));
+  function paint(){slot.textContent=sel===null?'':bank[sel];slot.classList.toggle('filled',sel!==null);chips.forEach((c,i)=>c.classList.toggle('used',i===sel));api.ready(sel!==null);}
+  const parts=ex.q.split('___');
+  const el=h('div',{class:'ex'},h('div',{class:'kicker'},KICK.fill),h('p',{class:'sentence'},parts[0],slot,parts[1]||''),h('div',{class:'bank'},chips));
+  return{el,check(){locked=true;const ok=bank[sel]===ex.a;slot.classList.remove('filled');slot.classList.add(ok?'right':'wrong');chips.forEach(c=>c.disabled=true);if(!ok)slot.textContent=bank[sel];return{ok,answer:ex.a};}};
+};
+R.order=(ex,api)=>{
+  const items=shuffle(ex.o.map((t,i)=>({t,i})));let placed=[],locked=false;
+  const line=h('div',{class:'line','aria-label':'Sua ordem'}),pool=h('div',{class:'pool'});
+  function paint(){
+    line.replaceChildren(...(placed.length?placed.map((p,pos)=>h('div',{class:'row'},h('span',{class:'n'},String(pos+1)),h('button',{class:'chip wide',type:'button',onclick:()=>{if(locked)return;placed.splice(pos,1);paint();}},p.t))):[h('div',{class:'ph'},'Toque nos itens abaixo para montar a ordem.')]));
+    pool.replaceChildren(...items.filter(x=>!placed.includes(x)).map(x=>h('button',{class:'chip wide',type:'button',onclick:()=>{if(locked)return;placed.push(x);paint();}},x.t)));
+    api.ready(placed.length===items.length);
+  }
+  const el=h('div',{class:'ex'},h('div',{class:'kicker'},KICK.order),h('h2',{class:'q'},ex.q),line,pool);
+  paint();
+  return{el,check(){locked=true;let ok=true;
+    [...line.querySelectorAll('.row')].forEach((row,pos)=>{const good=placed[pos].i===pos;if(!good)ok=false;row.querySelector('.chip').classList.add(good?'right':'wrong');});
+    return{ok,answer:ex.o.map((t,i)=>(i+1)+'. '+t)};}};
+};
+R.match=(ex,api)=>{
+  const Ls=ex.p.map((p,i)=>({t:p[0],i})),Rs=shuffle(ex.p.map((p,i)=>({t:p[1],i})));
+  let sel=null,errs=0,n=0;
+  const mk=(side,x)=>{const b=h('button',{class:'cell',type:'button'},x.t);b.addEventListener('click',()=>tap(side,x,b));return b;};
+  const lb=Ls.map(x=>mk('L',x)),rb=Rs.map(x=>mk('R',x));
+  function tap(side,x,b){
+    if(b.classList.contains('matched'))return;
+    if(sel&&sel.side===side){sel.b.classList.remove('sel');sel=sel.b===b?null:{side,x,b};if(sel)b.classList.add('sel');return;}
+    if(!sel){sel={side,x,b};b.classList.add('sel');return;}
+    const a=sel;sel=null;a.b.classList.remove('sel');
+    if(a.x.i===x.i){a.b.classList.add('matched');b.classList.add('matched');n++;if(n===ex.p.length)api.submit(errs===0,{note:errs?'Você combinou todos os pares, mas errou '+errs+(errs>1?' vezes':' vez')+'.':''});}
+    else{errs++;[a.b,b].forEach(z=>z.classList.add('bad'));setTimeout(()=>[a.b,b].forEach(z=>z.classList.remove('bad')),550);}
+  }
+  const el=h('div',{class:'ex'},h('div',{class:'kicker'},KICK.match),h('h2',{class:'q'},ex.q),h('div',{class:'mcols'},h('div',{class:'col'},lb),h('div',{class:'col'},rb)));
+  return{el,check(){return{ok:errs===0};}};
+};
+R.sort=(ex,api)=>{
+  const items=shuffle(ex.i);let k=0,errs=0;
+  const card=h('div',{class:'sortcard',role:'status'}),prog=h('div',{class:'sortprog'});
+  const tags=ex.b.map(()=>h('div',{class:'tags'}));
+  const bb=ex.b.map((t,bi)=>h('button',{class:'bucket',type:'button',onclick:()=>choose(bi)},h('span',null,t),tags[bi]));
+  function show(){card.textContent=items[k][0];prog.textContent=(k+1)+' de '+items.length;}
+  function flash(b,c){b.classList.add(c);setTimeout(()=>b.classList.remove(c),500);}
+  function choose(bi){
+    if(k>=items.length)return;const it=items[k];
+    if(bi===it[1]){flash(bb[bi],'right');tags[bi].append(h('span',null,it[0]));k++;
+      if(k===items.length){card.textContent='Tudo classificado';prog.textContent=items.length+' de '+items.length;bb.forEach(b=>b.disabled=true);api.submit(errs===0,{note:errs?'Você errou '+errs+(errs>1?' vezes':' vez')+' ao classificar.':''});}else show();}
+    else{errs++;flash(bb[bi],'wrong');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');}
+  }
+  show();
+  const el=h('div',{class:'ex'},h('div',{class:'kicker'},KICK.sort),h('h2',{class:'q'},ex.q),prog,card,h('div',{class:'buckets'},bb));
+  return{el,check(){return{ok:errs===0};},key(e){const n=Number(e.key);if(n>=1&&n<=bb.length&&!bb[0].disabled)choose(n-1);}};
+};
+
+/* ------------------------------------------------------------------ motor de lição */
+let L=null;
+const OKS=['Correto!','Isso aí!','Boa!','Mandou bem!','Certo!'];
+function startLesson(l){openLesson({title:'Art. '+l.art+' · '+l.n,lesson:l,kind:'lesson',list:l.ex.slice()});}
+function startReview(ids){openLesson({title:'Revisão de erros',kind:'review',list:shuffle(ids.map(id=>EXMAP[id])).slice(0,8)});}
+function startPractice(){
+  const pool=LESSONS.filter(lessonDone).flatMap(l=>l.ex);
+  const src=pool.length>=8?pool:LESSONS.flatMap(l=>l.ex);
+  openLesson({title:'Prática aleatória',kind:'practice',list:shuffle(src).slice(0,8)});
+}
+function openLesson(o){
+  L=Object.assign({queue:o.list.map(e=>({e,first:true})),i:0,total:o.list.length,okFirst:0,xp:0,solved:0,mode:'check',cur:null,res:null,ready:false},o);
+  const root=$('#lesson');root.hidden=false;document.body.style.overflow='hidden';
+  root.replaceChildren(
+    h('div',{class:'l-top'},h('button',{class:'l-x',type:'button','aria-label':'Sair da lição',onclick:askExit},icon('x')),
+      h('div',{class:'l-bar',role:'progressbar','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':0,id:'l-bar'},h('i'))),
+    h('div',{class:'l-body',id:'l-body'}),
+    h('div',{class:'l-foot',id:'l-foot'},h('div',{class:'l-foot-in',id:'l-foot-in'})));
+  next();
+}
+function setBar(){const p=Math.round(100*L.solved/L.total);const b=$('#l-bar');b.firstChild.style.width=p+'%';b.setAttribute('aria-valuenow',p);}
+function next(){
+  if(L.i>=L.queue.length){return finish();}
+  const q=L.queue[L.i];L.cur=q;L.mode='check';L.ready=false;L.res=null;
+  const foot=$('#l-foot');foot.className='l-foot';
+  const type=q.e.t;
+  L.r=R[type](q.e,{
+    ready(b){L.ready=b;const bt=$('#l-check');if(bt)bt.disabled=!b;},
+    submit(ok,extra){const r=L.r.check();r.ok=ok;r.note=extra&&extra.note;showResult(r);}
+  });
+  $('#l-body').replaceChildren(L.r.el);$('#l-body').scrollTop=0;
+  const bt=h('button',{class:'btn block',id:'l-check',type:'button',disabled:!['match','sort'].includes(type)?true:null,onclick:doCheck},'Verificar');
+  if(['match','sort'].includes(type)){bt.disabled=true;bt.textContent='Complete o exercício';}
+  $('#l-foot-in').replaceChildren(bt);
+  setBar();
+}
+function doCheck(){
+  if(L.mode!=='check'||!L.ready)return;
+  showResult(L.r.check());
+}
+function showResult(r){
+  if(L.mode==='result')return;
+  L.mode='result';const q=L.cur,e=q.e,ok=r.ok;
+  if(q.first){addAcc(ok);if(ok){L.okFirst++;L.xp+=10;markOk(e.id);}else markMiss(e.id);}
+  else if(ok)L.xp+=4;
+  if(ok)L.solved++;else L.queue.push({e,first:false});
+  setBar();
+  const foot=$('#l-foot');foot.className='l-foot '+(ok?'ok':'bad');
+  const fb=h('div',{class:'fb',role:'status','aria-live':'polite'},
+    h('h3',null,ok?OKS[Math.floor(Math.random()*OKS.length)]:'Não foi dessa vez'));
+  if(!ok&&r.answer){
+    if(Array.isArray(r.answer))fb.append(h('p',null,'Ordem certa:'),h('ul',{style:'list-style:none;padding-left:0'},r.answer.map(a=>h('li',null,a))));
+    else fb.append(h('p',null,h('b',null,'Resposta certa: '),r.answer));
+  }
+  if(r.note)fb.append(h('p',null,r.note));
+  if(e.e)fb.append(h('p',null,e.e));
+  if(!ok)fb.append(h('p',{style:'font-weight:700'},'Essa vai voltar no fim da lição.'));
+  const btn=h('button',{class:'btn block '+(ok?'ok':'bad'),type:'button',id:'l-next',onclick:advance},L.i>=L.queue.length-1?'Concluir':'Continuar');
+  $('#l-foot-in').replaceChildren(fb,btn);btn.focus({preventScroll:true});
+}
+function advance(){if(L.mode!=='result')return;L.i++;next();}
+document.addEventListener('keydown',ev=>{
+  if($('#lesson').hidden||document.querySelector('.modal'))return;
+  if(ev.key==='Enter'){ev.preventDefault();if(L.mode==='check')doCheck();else advance();}
+  else if(L.r&&L.r.key&&L.mode==='check')L.r.key(ev);
+});
+function askExit(){
+  const m=h('div',{class:'modal',role:'dialog','aria-modal':'true'},h('div',{class:'box'},
+    h('h3',null,'Sair da lição?'),h('p',null,'Você perde o que fez nesta lição. O que já estava salvo continua salvo.'),
+    h('button',{class:'btn',onclick:()=>m.remove()},'Continuar estudando'),
+    h('button',{class:'btn ghost',onclick:()=>{m.remove();closeLesson();}},'Sair')));
+  document.body.append(m);m.querySelector('.btn').focus();
+}
+function closeLesson(){$('#lesson').hidden=true;$('#lesson').replaceChildren();document.body.style.overflow='';L=null;persist();route();window.scrollTo(0,window.scrollY);}
+
+function finish(){
+  L.finished=true;
+  const errs=L.total-L.okFirst,pct=Math.round(100*L.okFirst/L.total);
+  const bonus=10+(errs===0?10:0),gained=L.xp+bonus;
+  const before=rankOf(S.xp).i;addXp(gained);const after=rankOf(S.xp);
+  const t=today();if(!S.days.includes(t))S.days.push(t);
+  if(L.kind==='lesson'){const p=S.done[L.lesson.id]||{n:0,best:0};S.done[L.lesson.id]={n:p.n+1,best:Math.max(p.best,pct)};}
+  persist();paintTop();
+  const lesson=L.lesson,nx=L.kind==='lesson'?nextLesson():null;
+  const msg=errs===0?'Sem nenhum erro na primeira tentativa.':(pct>=70?'Bom ritmo. Os erros já foram para a revisão.':'Está valendo. Os erros foram para a revisão e você pode treinar de novo quando quiser.');
+  const body=h('div',{class:'done-wrap'},
+    h('div',{class:'seal'},icon(errs===0?'star':'check')),
+    h('div',null,h('h1',null,L.kind==='lesson'?'Lição concluída':'Treino concluído'),h('p',{class:'lead',style:'margin:8px 0 0'},msg)),
+    h('div',{class:'grid3'},
+      h('div',{class:'stat'},h('b',null,'+'+gained),h('span',null,'Pontos')),
+      h('div',{class:'stat'},h('b',null,pct+'%'),h('span',null,'Acertos de 1ª')),
+      h('div',{class:'stat'},h('b',null,String(errs)),h('span',null,errs===1?'Erro':'Erros'))),
+    after.i>before?h('div',{class:'rankup'},'Novo título: '+after.name):null);
+  $('#l-body').replaceChildren(body);
+  const acts=[];
+  if(nx&&lesson&&nx.id!==lesson.id)acts.push(h('button',{class:'btn block',type:'button',onclick:()=>{const n=nx;closeLesson();openLessonChoice(n);}},'Próxima lição'));
+  acts.push(h('button',{class:'btn block '+(acts.length?'ghost':''),type:'button',onclick:closeLesson},'Voltar à trilha'));
+  const foot=$('#l-foot');foot.className='l-foot';$('#l-foot-in').replaceChildren(...acts);
+  $('#l-bar').firstChild.style.width='100%';
+  confetti();
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=h('canvas',{id:'confetti'});document.body.append(c);
+  const dpr=window.devicePixelRatio||1,W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr,ctx=c.getContext('2d');
+  const cols=['#3347E4','#17895A','#E8A317','#D8334A','#2EA8E0','#9B4DE0'];
+  const P=Array.from({length:90},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14*dpr,vy:(-Math.random()*13-4)*dpr,s:(5+Math.random()*6)*dpr,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6,vr:(Math.random()-.5)*.4}));
+  const t0=performance.now();
+  (function f(now){
+    const dt=now-t0;ctx.clearRect(0,0,W,H);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45*dpr;p.vx*=.99;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);ctx.restore();});
+    if(dt<2200)requestAnimationFrame(f);else c.remove();
+  })(t0);
+}
+
+/* ------------------------------------------------------------------ aulas (conteúdo de estudo) */
+const AULAS={
+base:{t:'Comece aqui: como o direito é organizado e como ler uma lei',min:7,
+ intro:'Se você nunca estudou direito, comece por aqui. Em poucos minutos você aprende o vocabulário que aparece em todas as outras aulas.',
+ b:[
+  ['h','Direito é um conjunto de regras com força obrigatória'],
+  ['p','Toda sociedade precisa de regras para que as pessoas convivam e para que os conflitos tenham solução. O **direito** é o conjunto de regras que o Estado reconhece e pode fazer cumprir, se for preciso com o uso da força: cobrando uma dívida, aplicando uma multa, anulando um contrato ou até prendendo alguém.'],
+  ['h','Os grandes ramos'],
+  ['ul',['**Direito constitucional:** organiza o Estado e protege os direitos fundamentais.','**Direito civil:** a vida privada, com pessoas, contratos, família e herança.','**Direito do consumidor:** proteção de quem compra produtos e serviços.','**Direito penal:** define crimes e penas.','**Direito do trabalho:** a relação entre empregado e empregador.','**Direito tributário:** impostos e outros tributos.']],
+  ['h','Como uma lei é dividida'],
+  ['p','As leis são escritas em **artigos**, abreviados como **Art.** e numerados em sequência. Do 1 ao 9 usa-se o símbolo º (Art. 5º). A partir do 10, só o número (Art. 10). Dentro de um artigo, cada pedaço tem um nome:'],
+  ['ul',['**Caput:** a frase principal do artigo, logo depois do número. Lê-se “cápute”.','**Parágrafo (§):** detalha ou abre exceção ao caput. Se houver só um, escreve-se “parágrafo único”.','**Inciso:** lista numerada com algarismos romanos (I, II, III...).','**Alínea:** subdivisão de um inciso, com letras (a, b, c...).']],
+  ['law','CF, art. 5º, caput e incisos I e II (trechos)','Todos são iguais perante a lei, sem distinção de qualquer natureza [...] nos termos seguintes: I - homens e mulheres são iguais em direitos e obrigações, nos termos desta Constituição; II - ninguém será obrigado a fazer ou deixar de fazer alguma coisa senão em virtude de lei;'],
+  ['ex','Como ler uma citação','“CF, art. 5º, II” significa Constituição Federal, artigo 5º, inciso II. “CC, art. 186” é o artigo 186 do Código Civil.'],
+  ['h','Siglas que vão aparecer'],
+  ['ul',['**CF:** Constituição Federal','**CC:** Código Civil','**CP:** Código Penal','**CPP:** Código de Processo Penal','**CDC:** Código de Defesa do Consumidor','**CLT:** Consolidação das Leis do Trabalho','**LINDB:** Lei de Introdução às Normas do Direito Brasileiro','**STF:** Supremo Tribunal Federal','**STJ:** Superior Tribunal de Justiça','**TJ:** Tribunal de Justiça (de cada estado)','**MP:** Ministério Público']],
+  ['h','Como estudar aqui'],
+  ['ul','Leia a aula do tema (5 a 8 minutos).|Faça a lição de exercícios correspondente na aba Trilha.|Os erros vão para a Revisão. Volte lá quando quiser.|Não decore números de artigos. Entenda a ideia e use o artigo como fonte para conferir.'.split('|')]
+ ],
+ k:[['Artigo','Unidade básica de uma lei, abreviada como Art. e numerada em sequência.'],['Caput','Frase principal de um artigo, que vem logo depois do número.'],['Parágrafo','Parte do artigo que detalha ou excepciona o caput. Símbolo: §.'],['Inciso','Item de um artigo numerado com algarismos romanos.'],['Alínea','Subdivisão de um inciso, identificada por letras.']],
+ r:['Direito é o conjunto de regras que o Estado pode fazer cumprir.','Leis se dividem em artigos, parágrafos, incisos e alíneas.','“CF, art. 5º, II” é uma citação: lei, artigo e inciso.','Entender a ideia vale mais do que decorar números.']},
+
+m1l1:{t:'O que é direito',min:7,
+ intro:'Antes de qualquer lei, vale entender para que serve o direito e de onde vêm as regras jurídicas.',
+ b:[
+  ['h','Por que existe o direito'],
+  ['p','Pessoas vivem juntas e têm interesses que entram em choque: quem fica com uma herança, quem paga um prejuízo, até onde vai a liberdade de cada um. O direito organiza essa convivência e oferece um caminho para resolver conflitos sem violência privada.'],
+  ['h','Norma jurídica, moral e regras sociais'],
+  ['p','Existem vários tipos de regra. A **moral** diz o que cada pessoa considera certo ou errado, e quem a descumpre não sofre punição do Estado. As **regras de etiqueta** (como cumprimentar quem chega) dependem da pressão social. A **norma jurídica** é diferente porque o Estado pode obrigar ao cumprimento e aplicar uma consequência.'],
+  ['ex','Na prática','Não devolver um dinheiro emprestado pode ser reprovado moralmente, mas, se existir um contrato, quem emprestou também pode cobrar na Justiça. Aí a regra é jurídica.'],
+  ['h','Sanção'],
+  ['p','**Sanção** é a consequência prevista para quem descumpre uma norma. Pode ser uma multa, a obrigação de indenizar, a anulação de um ato ou uma pena, como a prisão. Nem toda sanção é punição: anular um contrato inválido também é sanção.'],
+  ['h','Direito público e direito privado'],
+  ['ul',['**Direito público:** o Estado atua com poder de império ou a relação envolve interesse público. Exemplos: constitucional, administrativo, penal, tributário.','**Direito privado:** regula relações entre particulares, em que predomina a vontade das partes. Exemplos: civil e empresarial.']],
+  ['h','De onde vêm as regras: as fontes do direito'],
+  ['ul',['**Lei:** texto escrito, aprovado pelo Legislativo. É a fonte principal no Brasil.','**Costume:** prática repetida que a sociedade considera obrigatória.','**Jurisprudência:** conjunto de decisões parecidas dos tribunais sobre um mesmo assunto.','**Doutrina:** estudos e opiniões de juristas, em livros e artigos.','**Princípios gerais do direito:** ideias básicas, como a boa-fé e a justiça.']],
+  ['law','LINDB, art. 4º','Quando a lei for omissa, o juiz decidirá o caso de acordo com a analogia, os costumes e os princípios gerais de direito.'],
+  ['p','Repare na ordem: primeiro a lei. Os costumes e os princípios entram quando a lei não resolve o caso. Jurisprudência e doutrina ajudam a interpretar o que a lei quer dizer.']
+ ],
+ k:[['Norma jurídica','Regra de conduta que o Estado pode fazer cumprir.'],['Sanção','Consequência prevista para quem descumpre uma norma.'],['Fontes do direito','De onde as regras jurídicas vêm: lei, costume, jurisprudência, doutrina e princípios.'],['Jurisprudência','Conjunto de decisões reiteradas dos tribunais sobre um mesmo tema.'],['Doutrina','Estudos e opiniões de juristas.'],['Direito público','Ramo em que o Estado atua com poder de império ou há interesse público.'],['Direito privado','Ramo que regula as relações entre particulares.']],
+ r:['O direito organiza a convivência e resolve conflitos.','Diferente da moral, a norma jurídica pode ser imposta pelo Estado.','Sanção é a consequência do descumprimento, como multa, indenização ou pena.','A lei é a fonte principal. Costumes e princípios completam as lacunas.']},
+
+m1l2:{t:'Hierarquia das leis',min:7,
+ intro:'Nem toda norma tem o mesmo peso. Entender quem está acima de quem ajuda a saber qual regra vale quando duas se contradizem.',
+ b:[
+  ['h','A pirâmide das normas'],
+  ['p','Imagine uma pirâmide. No topo está a **Constituição Federal**, e todas as outras normas precisam respeitá-la. Abaixo ficam as leis em sentido estrito e, mais embaixo, os atos que apenas detalham como aplicar a lei.'],
+  ['ul',['**Constituição Federal e emendas constitucionais:** a norma máxima.','**Lei complementar:** trata de assuntos que a Constituição manda regular assim. Exige maioria absoluta no Congresso.','**Lei ordinária:** a lei comum. Em regra, maioria simples.','**Decretos:** atos do chefe do Executivo para regulamentar a lei.','**Portarias, resoluções e instruções:** normas administrativas, abaixo dos decretos.']],
+  ['p','Tecnicamente, lei complementar e lei ordinária se distinguem mais pela matéria e pelo quórum do que por uma ser superior à outra. Para estudar, a ordem acima é a mais usada.'],
+  ['h','Quando uma norma contraria a Constituição'],
+  ['p','Uma lei que contraria a Constituição é **inconstitucional** e pode ser afastada. O **Supremo Tribunal Federal (STF)** é o guardião da Constituição e dá a palavra final.'],
+  ['h','Princípio da legalidade'],
+  ['law','CF, art. 5º, II','Ninguém será obrigado a fazer ou deixar de fazer alguma coisa senão em virtude de lei.'],
+  ['p','Só a lei pode criar obrigações para as pessoas. Um decreto ou uma portaria não pode inventar uma obrigação nova. Na área penal isso é ainda mais rígido: **só lei pode criar crime e pena**.'],
+  ['h','Quando a lei começa a valer'],
+  ['p','Salvo disposição em contrário, a lei começa a valer em todo o país **45 dias depois de publicada** (LINDB, art. 1º). Esse período chama-se “vacatio legis”, e muitas leis fixam outro prazo, como “entra em vigor na data de sua publicação”. Depois que vale, ninguém pode deixar de cumpri-la dizendo que não a conhecia (LINDB, art. 3º).'],
+  ['ex','Na prática','Um decreto municipal que cria uma multa sem qualquer lei autorizando pode ser contestado, porque só lei pode impor essa obrigação.']
+ ],
+ k:[['Constituição Federal','Norma máxima do país, que organiza o Estado e garante direitos.'],['Emenda constitucional','Alteração do texto da Constituição, aprovada com 3/5 dos votos em cada Casa e em dois turnos.'],['Lei complementar','Lei que trata de temas indicados pela Constituição, aprovada por maioria absoluta.'],['Lei ordinária','Lei comum, aprovada em regra por maioria simples.'],['Decreto','Ato do chefe do Executivo que regulamenta a lei.'],['Inconstitucionalidade','Contrariedade de uma norma à Constituição.'],['Vacatio legis','Período entre a publicação da lei e o início de sua vigência.']],
+ r:['A Constituição está no topo e todas as normas devem respeitá-la.','Só a lei pode obrigar alguém a fazer ou deixar de fazer algo.','Só lei cria crime e pena.','Em regra, a lei vale 45 dias após a publicação, salvo outra data prevista nela.']},
+
+m2l1:{t:'A Constituição de 1988',min:8,
+ intro:'A Constituição é a lei mais importante do país. Ela diz como o Estado se organiza e quais direitos você tem contra ele.',
+ b:[
+  ['h','O que é uma constituição'],
+  ['p','Constituição é a lei fundamental de um Estado. Ela faz duas coisas principais: **organiza o poder** (quem manda em quê, e com quais limites) e **garante direitos** às pessoas. A atual foi promulgada em **5 de outubro de 1988**, depois do período da ditadura militar, e por isso ampliou muito os direitos. Ficou conhecida como **Constituição Cidadã**.'],
+  ['h','Por onde começar a ler'],
+  ['ul',['**Título I (arts. 1º a 4º):** princípios fundamentais.','**Título II (arts. 5º a 17):** direitos e garantias fundamentais, o trecho mais importante para o dia a dia.','Os demais títulos tratam da organização do Estado, dos Poderes, da tributação, da ordem econômica e social.']],
+  ['h','O que o Brasil é, segundo o art. 1º'],
+  ['p','O Brasil é uma **República Federativa**: o chefe de Estado é eleito e o poder é dividido entre **União, estados, Distrito Federal e municípios**. É também um **Estado Democrático de Direito**, em que o próprio Estado deve obedecer à lei.'],
+  ['p','Os fundamentos listados no art. 1º são: soberania, cidadania, **dignidade da pessoa humana**, valores sociais do trabalho e da livre iniciativa e pluralismo político.'],
+  ['h','Os três Poderes'],
+  ['law','CF, art. 2º','São Poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo e o Judiciário.'],
+  ['ul',['**Legislativo:** faz as leis e fiscaliza. No plano federal é o Congresso Nacional, formado pela Câmara dos Deputados (513 deputados) e pelo Senado Federal (81 senadores).','**Executivo:** administra e executa as leis. No plano federal, é chefiado pelo Presidente da República; nos estados, pelo governador; nos municípios, pelo prefeito.','**Judiciário:** julga conflitos e aplica a lei ao caso concreto, com juízes, desembargadores e ministros.']],
+  ['h','Freios e contrapesos'],
+  ['p','Os Poderes são separados para que ninguém concentre autoridade demais, mas eles também se controlam. Por exemplo: o Presidente pode vetar uma lei aprovada pelo Congresso, o Congresso pode derrubar o veto, e o Judiciário pode declarar uma lei inconstitucional.'],
+  ['ex','Na prática','Quando o Congresso aprova uma lei e o Presidente a sanciona, ela passa a valer. Se alguém acha que ela viola a Constituição, pode levar a questão ao STF.']
+ ],
+ k:[['Constituição','Lei fundamental que organiza o Estado e garante direitos.'],['República Federativa','Forma de Estado em que o chefe é eleito e o poder se divide entre União, estados e municípios.'],['Estado Democrático de Direito','Estado em que o poder é limitado pela lei e exercido com participação popular.'],['Dignidade da pessoa humana','Princípio que coloca a pessoa como valor central do ordenamento.'],['Separação de poderes','Divisão das funções do Estado entre Legislativo, Executivo e Judiciário.'],['Freios e contrapesos','Controle recíproco entre os Poderes para evitar abusos.']],
+ r:['A Constituição de 1988 organiza o Estado e garante direitos.','O Brasil é uma República Federativa e um Estado Democrático de Direito.','Legislativo faz leis, Executivo administra, Judiciário julga.','Os Poderes são independentes, mas se controlam entre si.']},
+
+m2l2:{t:'Direitos e remédios constitucionais',min:8,
+ intro:'Aqui estão os direitos que protegem você no dia a dia e as ações que a Constituição criou para defendê-los.',
+ b:[
+  ['h','Direitos individuais e direitos sociais'],
+  ['p','O **art. 5º** lista os direitos e deveres individuais e coletivos: vida, liberdade, igualdade, segurança e propriedade, além de liberdade de expressão, sigilo de correspondência, inviolabilidade da casa, entre muitos outros. São direitos que protegem a pessoa contra abusos, inclusive do Estado.'],
+  ['p','O **art. 6º** traz os **direitos sociais**: educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e à infância e assistência aos desamparados. Eles exigem ações do Estado para serem concretizados.'],
+  ['h','Direitos fundamentais não são absolutos'],
+  ['p','Direitos podem entrar em conflito. A liberdade de expressão, por exemplo, convive com o direito à honra e à imagem. Quando isso acontece, o intérprete pondera os dois e procura a solução que sacrifique o mínimo de cada um.'],
+  ['h','Garantias do processo'],
+  ['ul',['**Devido processo legal** (art. 5º, LIV): ninguém perde a liberdade ou os bens sem um processo justo.','**Contraditório e ampla defesa** (LV): quem é acusado pode se defender e produzir provas.','**Presunção de inocência** (LVII): ninguém é considerado culpado antes da condenação definitiva (trânsito em julgado).','**Direito ao silêncio** (LXIII): o preso pode permanecer calado.']],
+  ['h','Remédios constitucionais'],
+  ['p','São ações que a própria Constituição criou para proteger direitos.'],
+  ['ul',['**Habeas corpus:** protege a liberdade de ir e vir contra prisão ou ameaça ilegal.','**Mandado de segurança:** protege direito líquido e certo contra ato ilegal ou abusivo de autoridade.','**Habeas data:** permite conhecer e corrigir informações pessoais em bancos de dados de entidades públicas.','**Mandado de injunção:** usado quando a falta de uma norma impede o exercício de um direito previsto na Constituição.','**Ação popular:** qualquer cidadão pede a anulação de ato que prejudique o patrimônio público, a moralidade administrativa ou o meio ambiente.']],
+  ['ex','Na prática','Se uma pessoa é presa sem ordem judicial e sem estar em flagrante, alguém pode pedir um habeas corpus para soltá-la. Já se um órgão público nega, sem base legal, um documento que você tem direito de receber, o mandado de segurança pode ser o caminho.'],
+  ['h','Quem julga o quê, em linhas gerais'],
+  ['ul',['**STF:** guarda da Constituição.','**STJ:** uniformiza a interpretação da lei federal.','**Tribunais de Justiça (TJs):** tribunais de cada estado, que julgam em regra os recursos contra decisões dos juízes de primeiro grau.','Há ainda a Justiça Federal, a Justiça do Trabalho, a Eleitoral e a Militar.']]
+ ],
+ k:[['Direitos fundamentais','Direitos básicos da pessoa, previstos na Constituição.'],['Direitos sociais','Direitos que exigem ação do Estado, como educação, saúde e moradia.'],['Devido processo legal','Garantia de um processo justo antes de qualquer perda de liberdade ou de bens.'],['Habeas corpus','Ação que protege a liberdade de locomoção.'],['Mandado de segurança','Ação contra ato ilegal de autoridade que viole direito líquido e certo.'],['Trânsito em julgado','Momento em que não cabe mais recurso contra a decisão.']],
+ r:['O art. 5º protege direitos individuais e o art. 6º lista os sociais.','Direitos fundamentais não são absolutos e às vezes precisam ser ponderados.','Devido processo, ampla defesa e presunção de inocência protegem o acusado.','Os remédios constitucionais são ações criadas para defender esses direitos.']},
+
+m3l1:{t:'Pessoas e capacidade',min:7,
+ intro:'O Código Civil começa respondendo uma pergunta básica: quem pode ter direitos e deveres, e quem pode agir sozinho?',
+ b:[
+  ['h','O Código Civil'],
+  ['p','O **Código Civil (CC)** é a Lei 10.406/2002 e regula a vida privada. A **Parte Geral** trata de pessoas, bens e fatos jurídicos. A **Parte Especial** trata de obrigações, contratos, empresa, coisas (como propriedade), família e sucessões (herança).'],
+  ['h','Pessoa natural'],
+  ['p','**Pessoa natural** é o ser humano. Segundo o art. 2º, a personalidade civil começa do **nascimento com vida**, mas a lei já protege desde a concepção os direitos do **nascituro**, o bebê que ainda não nasceu. A personalidade termina com a morte.'],
+  ['h','Ter direitos não é o mesmo que poder agir sozinho'],
+  ['p','Toda pessoa tem **capacidade de direito**: pode ser titular de direitos, como herdar. Mas só tem **capacidade de fato** quem pode praticar pessoalmente os atos da vida civil, como assinar um contrato.'],
+  ['ul',['**Absolutamente incapazes:** menores de 16 anos. São representados pelos pais ou responsáveis.','**Relativamente incapazes:** maiores de 16 e menores de 18, entre outros casos previstos em lei. Praticam atos com assistência.','**Plenamente capazes:** em regra, quem completou 18 anos.']],
+  ['p','Antes dos 18 anos é possível a **emancipação**, por exemplo por concessão dos pais a partir dos 16 anos, e a pessoa passa a ser capaz.'],
+  ['ex','Na prática','Um adolescente de 15 anos não pode assinar sozinho um contrato de compra de moto. Quem assina é o responsável, em nome dele. Já um jovem de 17 pode praticar alguns atos, mas assistido pelos pais.'],
+  ['h','Pessoa jurídica'],
+  ['p','**Pessoa jurídica** é uma organização reconhecida pela lei como sujeito de direitos próprios: empresas, associações, fundações, partidos. Ela tem patrimônio separado do de seus membros e age por meio dos seus representantes. Por isso uma empresa pode, em nome próprio, assinar contratos, ter conta e ser processada.']
+ ],
+ k:[['Pessoa natural','O ser humano, titular de direitos e deveres.'],['Pessoa jurídica','Organização com personalidade própria, como empresas e associações.'],['Nascituro','Ser humano já concebido, mas ainda não nascido.'],['Capacidade civil','Aptidão para ter direitos e para exercê-los pessoalmente.'],['Incapacidade absoluta','Condição de quem não pode praticar atos civis e precisa ser representado.'],['Incapacidade relativa','Condição de quem pode praticar atos desde que assistido.'],['Emancipação','Fim da menoridade antes dos 18 anos, nos casos previstos em lei.']],
+ r:['A personalidade civil começa no nascimento com vida, e os direitos do nascituro são protegidos.','Menores de 16 anos são absolutamente incapazes. Entre 16 e 18, relativamente.','Em regra, a plena capacidade vem aos 18 anos.','Empresas e associações são pessoas jurídicas, com patrimônio próprio.']},
+
+m3l2:{t:'Contratos e responsabilidade civil',min:8,
+ intro:'Contratos organizam o dia a dia, de comprar um celular a alugar uma casa. E quando alguém causa dano a outro, a responsabilidade civil entra em cena.',
+ b:[
+  ['h','Obrigações e contratos'],
+  ['p','**Obrigação** é um vínculo em que alguém, o **devedor**, deve algo a outro, o **credor**: pagar, entregar, fazer ou não fazer. **Contrato** é o acordo de vontades entre duas ou mais partes para criar, mudar ou encerrar direitos e obrigações.'],
+  ['ul',['**Autonomia da vontade:** as partes podem acertar o que quiserem, dentro dos limites da lei.','**Força obrigatória:** o que foi combinado deve ser cumprido.','**Boa-fé:** as partes devem agir com lealdade antes, durante e depois do contrato (CC, art. 422).','**Função social:** o contrato não pode prejudicar a sociedade (CC, art. 421).']],
+  ['h','Como se forma e quando é válido'],
+  ['p','O contrato nasce quando há **proposta** de uma parte e **aceitação** da outra. Para ser válido, o negócio jurídico precisa de **agente capaz, objeto lícito, possível e determinável, e forma prescrita ou não proibida em lei** (CC, art. 104).'],
+  ['p','Em regra vale a liberdade de forma: um contrato verbal pode ser válido. Em alguns casos, como a compra de imóvel, a lei exige escritura pública. Erro, dolo (enganação) ou coação podem tornar o negócio **anulável**.'],
+  ['h','Quando não se cumpre o contrato'],
+  ['p','O descumprimento chama-se **inadimplemento**. A parte prejudicada pode exigir o cumprimento, pedir a rescisão do contrato e cobrar **perdas e danos**.'],
+  ['h','Responsabilidade civil'],
+  ['law','CC, art. 186','Aquele que, por ação ou omissão voluntária, negligência ou imprudência, violar direito e causar dano a outrem, ainda que exclusivamente moral, comete ato ilícito.'],
+  ['p','Quem comete ato ilícito e causa dano fica obrigado a repará-lo (CC, art. 927). Os elementos são: **conduta, dano e nexo de causalidade** entre os dois, e, em regra, **culpa**. Em alguns casos a responsabilidade é **objetiva**, ou seja, independe de culpa, como nas relações de consumo e em atividades de risco.'],
+  ['ul',['**Dano material:** prejuízo econômico. Inclui o **dano emergente** (o que se perdeu) e os **lucros cessantes** (o que se deixou de ganhar).','**Dano moral:** ofensa a direitos da personalidade, como honra, imagem e dignidade.']],
+  ['ex','Na prática','João bate no carro de Ana por descuido. Ele deve pagar o conserto (dano emergente) e, se Ana for motorista de aplicativo e ficou dias sem trabalhar, também o que deixou de ganhar (lucros cessantes).'],
+  ['h','Uma palavra sobre herança'],
+  ['p','Quando alguém morre, o patrimônio vai para os herdeiros. Os **herdeiros necessários** (descendentes, ascendentes e cônjuge) têm direito a pelo menos metade da herança, chamada de **legítima**. Só a outra metade pode ser deixada livremente por testamento.']
+ ],
+ k:[['Obrigação','Vínculo em que o devedor deve uma prestação ao credor.'],['Contrato','Acordo de vontades que cria, modifica ou encerra direitos.'],['Boa-fé','Dever de agir com lealdade e honestidade.'],['Inadimplemento','Descumprimento de uma obrigação.'],['Ato ilícito','Conduta que viola direito e causa dano a alguém.'],['Responsabilidade civil','Dever de reparar o dano causado a outra pessoa.'],['Dano emergente','O que a pessoa efetivamente perdeu.'],['Lucros cessantes','O que a pessoa deixou de ganhar por causa do dano.'],['Legítima','Parte da herança reservada aos herdeiros necessários, metade do patrimônio.']],
+ r:['Contrato é acordo de vontades e deve ser cumprido com boa-fé.','Para valer, precisa de agente capaz, objeto lícito e forma adequada.','Quem causa dano por ato ilícito deve repará-lo.','Herdeiros necessários têm direito à metade da herança.']},
+
+m4l1:{t:'Quem é consumidor',min:7,
+ intro:'O Código de Defesa do Consumidor é uma das leis mais usadas no cotidiano. Comece entendendo quem a lei protege e quais são os direitos básicos.',
+ b:[
+  ['h','Uma lei para equilibrar a relação'],
+  ['p','O **Código de Defesa do Consumidor (CDC)**, a Lei 8.078/1990, existe porque quem compra costuma estar em posição mais fraca do que quem vende. A própria Constituição manda o Estado defender o consumidor (art. 5º, XXXII).'],
+  ['h','Quem é quem'],
+  ['ul',['**Consumidor:** a pessoa, física ou jurídica, que adquire ou usa produto ou serviço como **destinatário final** (art. 2º).','**Fornecedor:** quem oferece produtos ou serviços de forma habitual, como fabricantes, comerciantes e prestadores.','**Produto:** qualquer bem, móvel ou imóvel, material ou imaterial.','**Serviço:** atividade oferecida no mercado mediante remuneração, como bancos, transporte e telefonia.']],
+  ['p','Destinatário final é quem usa o produto ou serviço para si, e não para revendê-lo ou usá-lo como insumo de uma atividade. Quem compra um forno para a cozinha de casa é consumidor. Em regra, a padaria que compra farinha para fazer pão para vender não é.'],
+  ['h','Vulnerabilidade'],
+  ['p','O CDC reconhece que o consumidor é a **parte vulnerável** (art. 4º, I). Por isso as regras protegem mais o consumidor, como a possibilidade de o juiz inverter o ônus da prova a seu favor.'],
+  ['h','Direitos básicos (art. 6º)'],
+  ['ul',['Proteção da vida, saúde e segurança contra riscos de produtos e serviços.','Informação clara e adequada sobre o que se compra, incluindo preço e riscos.','Proteção contra publicidade enganosa ou abusiva e contra práticas abusivas.','Prevenção e reparação de danos materiais e morais.','Facilitação da defesa dos seus direitos, inclusive com a inversão do ônus da prova.']],
+  ['h','Direito de arrependimento'],
+  ['law','CDC, art. 49 (resumo)','O consumidor pode desistir do contrato, no prazo de 7 dias a contar de sua assinatura ou do ato de recebimento do produto ou serviço, sempre que a contratação ocorrer fora do estabelecimento comercial, especialmente por telefone ou a domicílio.'],
+  ['p','Não é preciso explicar o motivo, e o fornecedor deve devolver o valor pago, corrigido.'],
+  ['ex','Na prática','Você comprou um fone de ouvido em uma loja virtual e, ao receber, não gostou. Em até 7 dias do recebimento pode desistir e pedir o dinheiro de volta. Em compras feitas dentro da loja física esse direito não vale automaticamente. Ali, a troca depende da política da loja, salvo se o produto tiver vício.']
+ ],
+ k:[['Consumidor','Quem adquire ou usa produto ou serviço como destinatário final.'],['Fornecedor','Quem oferece produtos ou serviços no mercado de forma habitual.'],['Destinatário final','Quem usa o produto ou serviço para si, sem repassá-lo como parte de sua atividade.'],['Vulnerabilidade','Reconhecimento de que o consumidor é a parte mais frágil da relação.'],['Direito de arrependimento','Direito de desistir, em 7 dias, de compras feitas fora do estabelecimento comercial.'],['Inversão do ônus da prova','Decisão do juiz que transfere ao fornecedor o encargo de provar que não errou.']],
+ r:['O CDC protege o consumidor, parte vulnerável da relação.','Consumidor é quem usa o produto ou serviço como destinatário final.','Compras fora da loja podem ser desfeitas em 7 dias, sem justificar.','O consumidor tem direito à informação clara e à reparação de danos.']},
+
+m4l2:{t:'Defeitos e práticas abusivas',min:8,
+ intro:'Produto que falha, propaganda que engana, cobrança indevida: veja o que a lei diz e como agir na prática.',
+ b:[
+  ['h','Vício e defeito não são a mesma coisa'],
+  ['ul',['**Vício** é uma falha de qualidade ou quantidade que torna o produto ou serviço impróprio ou diminui o seu valor. Exemplo: o celular não liga.','**Defeito (fato do produto ou serviço)** é uma falha de segurança que causa dano ao consumidor. Exemplo: a bateria explode e queima o usuário.']],
+  ['h','Prazos para reclamar de vício'],
+  ['p','O consumidor tem **30 dias** para reclamar de vício em produto ou serviço não durável e **90 dias** em produto ou serviço durável, contados da entrega ou do fim do serviço (art. 26). Se o vício estiver escondido, o prazo começa quando ele aparece.'],
+  ['h','O fornecedor tem 30 dias para consertar'],
+  ['p','Em geral, o fornecedor tem até **30 dias** para sanar o vício (art. 18, §1º). Passado esse prazo sem solução, o consumidor pode escolher entre:'],
+  ['ul',['a substituição do produto por outro igual;','a restituição imediata do dinheiro, com correção;','o abatimento proporcional do preço.']],
+  ['p','Já a reparação de danos causados por defeito pode ser pedida em até **5 anos** (art. 27).'],
+  ['h','Publicidade enganosa e práticas abusivas'],
+  ['p','É proibida a publicidade **enganosa**, que induz a erro, e a **abusiva**, que explora o medo ou a falta de experiência, por exemplo (art. 37). O art. 39 lista **práticas abusivas**:'],
+  ['ul',['**Venda casada:** condicionar a venda de um produto à compra de outro.','Enviar produto ou serviço sem pedido do consumidor. Nesse caso, ele vale como amostra grátis.','Aproveitar-se da fraqueza ou da ignorância do consumidor, por idade, saúde ou conhecimento.','Cobrar por serviço não solicitado ou exigir vantagem excessiva.']],
+  ['h','Como agir na prática'],
+  ['ul',['**Guarde provas:** nota fiscal, contrato, prints, e-mails, números de protocolo.','**Reclame primeiro à empresa**, pelo canal de atendimento, e anote o protocolo.','**Use o Consumidor.gov.br e o Procon** para tentar uma solução sem processo.','**Se não resolver, o Juizado Especial Cível** recebe causas de menor complexidade, até 40 salários mínimos, e causas de até 20 salários mínimos podem ser propostas sem advogado.']],
+  ['ex','Na prática','Sua geladeira nova para de gelar na segunda semana. Você tem 90 dias para reclamar, porque é produto durável. A loja ou o fabricante tem 30 dias para consertar. Se não resolverem, você pode escolher entre trocar, receber o dinheiro de volta ou pedir abatimento.']
+ ],
+ k:[['Vício','Falha de qualidade ou quantidade que torna o produto impróprio ou diminui seu valor.'],['Defeito','Falha de segurança em produto ou serviço que causa dano ao consumidor.'],['Publicidade enganosa','Anúncio que induz o consumidor a erro.'],['Venda casada','Prática abusiva de condicionar a venda de um produto à compra de outro.'],['Procon','Órgão de defesa do consumidor que recebe reclamações.'],['Juizado Especial Cível','Justiça de rito simples para causas de menor complexidade.']],
+ r:['Vício é falha no produto. Defeito é falha que causa dano à segurança.','Prazos de reclamação: 30 dias (não durável) e 90 dias (durável).','O fornecedor tem 30 dias para consertar. Depois, você escolhe troca, dinheiro de volta ou abatimento.','Guarde provas e use Procon, Consumidor.gov.br e Juizado se precisar.']},
+
+m5l1:{t:'O que é crime',min:8,
+ intro:'O direito penal define quais condutas são crimes e quais são as consequências. Aqui estão as ideias que sustentam todo o resto.',
+ b:[
+  ['h','O Código Penal e a legalidade'],
+  ['p','O **Código Penal (CP)** é o Decreto-Lei 2.848/1940. A **Parte Geral** traz as regras que valem para todos os crimes. A **Parte Especial** descreve cada crime, como furto e homicídio.'],
+  ['law','CF, art. 5º, XXXIX','Não há crime sem lei anterior que o defina, nem pena sem prévia cominação legal.'],
+  ['p','Esse é o princípio da **legalidade**. Também vale que a lei penal **não retroage**, salvo para beneficiar o réu (art. 5º, XL).'],
+  ['h','Conceito de crime'],
+  ['p','Para a teoria mais usada, **crime é um fato típico, ilícito e culpável**.'],
+  ['ul',['**Fato típico:** a conduta está descrita na lei como crime.','**Ilícito:** o ato é contrário ao direito, ou seja, não há uma justificativa.','**Culpável:** o agente pode ser responsabilizado: é imputável (em regra, maior de 18 anos), podia saber que era errado e dele se podia exigir outra conduta.']],
+  ['h','Dolo e culpa'],
+  ['ul',['**Dolo:** o agente quer o resultado ou assume o risco de produzi-lo.','**Culpa:** o resultado vem de **imprudência** (agir sem cuidado), **negligência** (deixar de tomar o cuidado devido) ou **imperícia** (falta de técnica em arte ou profissão).']],
+  ['ex','Na prática','Lucas dirige distraído com o celular e atropela um pedestre sem querer. Ele não tinha a intenção de atropelar, mas quebrou o dever de cuidado. Há culpa, e não dolo.'],
+  ['h','Quando o fato não é crime: excludentes de ilicitude'],
+  ['p','O art. 23 do CP lista situações em que a conduta é justificada:'],
+  ['ul',['**Legítima defesa:** repelir injusta agressão, atual ou iminente, usando moderadamente os meios necessários (art. 25).','**Estado de necessidade:** salvar de perigo atual direito próprio ou alheio, que não se provocou e que não podia ser evitado de outro modo (art. 24).','**Estrito cumprimento de dever legal.**','**Exercício regular de direito.**']],
+  ['h','Tentativa e consumação'],
+  ['p','O crime é **consumado** quando reúne todos os elementos. É **tentado** quando é iniciado, mas não se completa por motivos alheios à vontade do agente. Nesse caso, a pena em regra é reduzida de um a dois terços (art. 14).']
+ ],
+ k:[['Fato típico','Conduta que se encaixa na descrição de um crime na lei.'],['Ilicitude','Característica do ato contrário ao direito, sem justificativa.'],['Culpabilidade','Possibilidade de responsabilizar o agente pelo fato.'],['Dolo','Intenção de produzir o resultado ou aceitação do risco.'],['Culpa','Resultado causado por imprudência, negligência ou imperícia.'],['Legítima defesa','Reação moderada a injusta agressão atual ou iminente.'],['Estado de necessidade','Ato para salvar direito de perigo atual que não foi provocado pelo agente.'],['Tentativa','Crime iniciado, mas não consumado por circunstâncias alheias à vontade.']],
+ r:['Não há crime sem lei anterior que o defina.','Crime é fato típico, ilícito e culpável.','Dolo é querer ou aceitar o resultado. Culpa é causá-lo por falta de cuidado.','Legítima defesa e estado de necessidade afastam a ilicitude.']},
+
+m5l2:{t:'Penas e processo penal',min:8,
+ intro:'Depois de entender o que é crime, veja quais são as penas e como o Estado chega a uma condenação, respeitando os direitos do acusado.',
+ b:[
+  ['h','Tipos de pena'],
+  ['p','O Código Penal prevê três espécies principais de pena (art. 32):'],
+  ['ul',['**Privativas de liberdade:** reclusão e detenção.','**Restritivas de direitos:** alternativas à prisão, como prestação de serviços à comunidade e limitação de fim de semana.','**Multa:** pena em dinheiro, destinada ao fundo penitenciário.']],
+  ['p','A **reclusão** é mais grave e pode começar em regime **fechado**. A **detenção**, em regra, começa em regime **semiaberto** ou **aberto**. Há três regimes: fechado (cumprido em penitenciária), semiaberto (colônia penal) e aberto (casa de albergado ou prisão domiciliar).'],
+  ['h','As fases do processo penal'],
+  ['p','As regras estão no **Código de Processo Penal (CPP)**, o Decreto-Lei 3.689/1941.'],
+  ['ul',['**Investigação:** em geral, por meio do **inquérito policial**, conduzido pela polícia judiciária.','**Denúncia:** o **Ministério Público** acusa formalmente, nos crimes de ação penal pública. Em alguns crimes, a vítima oferece a **queixa**.','**Recebimento da denúncia e defesa:** o juiz analisa e o acusado se defende.','**Instrução:** audiências, testemunhas e provas, com contraditório.','**Sentença:** o juiz absolve ou condena.','**Recurso:** a decisão pode ser revista por um tribunal.']],
+  ['h','Garantias de quem é acusado'],
+  ['ul',['**Presunção de inocência:** ninguém é culpado até o trânsito em julgado da condenação (CF, art. 5º, LVII).','**Direito ao silêncio:** o preso pode permanecer calado (art. 5º, LXIII).','**Ampla defesa:** quem não tem advogado tem direito à **Defensoria Pública**.','**Prisão só em flagrante ou por ordem escrita e fundamentada do juiz** (art. 5º, LXI).','**Tribunal do júri** para os crimes dolosos contra a vida, como homicídio (art. 5º, XXXVIII).']],
+  ['h','Alguns crimes comuns'],
+  ['ul',['**Furto** (CP, art. 155): subtrair coisa alheia sem violência.','**Roubo** (art. 157): subtrair coisa alheia com violência ou grave ameaça.','**Estelionato** (art. 171): obter vantagem com fraude.','**Lesão corporal** (art. 129) e **homicídio** (art. 121).','**Calúnia, difamação e injúria** (arts. 138 a 140): crimes contra a honra.']],
+  ['ex','Na prática','A diferença entre furto e roubo está na violência. Se alguém pega o celular que está sobre a mesa sem que ninguém perceba, é furto. Se encosta uma faca e exige o celular, é roubo.']
+ ],
+ k:[['Reclusão','Pena privativa de liberdade mais grave, que pode começar em regime fechado.'],['Detenção','Pena privativa de liberdade que, em regra, começa em regime semiaberto ou aberto.'],['Inquérito policial','Investigação conduzida pela polícia para apurar um crime.'],['Denúncia','Acusação formal feita pelo Ministério Público.'],['Presunção de inocência','Ninguém é considerado culpado antes da condenação definitiva.'],['Defensoria Pública','Órgão que presta defesa jurídica gratuita a quem não pode pagar um advogado.'],['Tribunal do júri','Julgamento de crimes dolosos contra a vida por jurados do povo.']],
+ r:['As penas são privativas de liberdade, restritivas de direitos e multa.','O processo vai da investigação à denúncia, instrução, sentença e recurso.','Todo acusado é presumido inocente até a condenação definitiva.','Furto é sem violência. Roubo tem violência ou grave ameaça.']},
+
+m6l1:{t:'Vínculo e direitos básicos',min:8,
+ intro:'Quem é empregado, o que a lei garante a quem trabalha com carteira assinada e como funcionam jornada, férias e 13º.',
+ b:[
+  ['h','Onde estão as regras'],
+  ['p','Os direitos dos trabalhadores estão na **Constituição** (art. 7º) e na **CLT**, a Consolidação das Leis do Trabalho (Decreto-Lei 5.452/1943), além de leis específicas.'],
+  ['h','Quando existe vínculo de emprego'],
+  ['p','**Empregado** é a pessoa física que presta serviço ao empregador com **pessoalidade** (ele mesmo trabalha), **não eventualidade** (de forma contínua), **subordinação** (recebe ordens) e **onerosidade** (recebe salário). Esses requisitos aparecem nos arts. 2º e 3º da CLT.'],
+  ['p','O que vale é a **realidade dos fatos**: mesmo sem carteira assinada, se estiverem presentes esses elementos, pode existir vínculo de emprego. Um trabalhador autônomo, em regra, decide como e quando trabalhar, e não é subordinado.'],
+  ['h','Jornada e horas extras'],
+  ['ul',['Jornada normal: até **8 horas por dia e 44 por semana** (CF, art. 7º, XIII).','**Hora extra:** paga com acréscimo de, no mínimo, **50%** (art. 7º, XVI).','**Adicional noturno:** pelo trabalho urbano entre 22h e 5h, com acréscimo de 20% (CLT, art. 73).','**Repouso semanal remunerado**, preferencialmente aos domingos.']],
+  ['h','Principais direitos'],
+  ['ul',['**Salário mínimo** e pagamento em dia.','**13º salário:** pago em até duas parcelas (a primeira até 30 de novembro e a segunda até 20 de dezembro).','**Férias:** depois de 12 meses de trabalho, 30 dias de descanso, com pagamento de, no mínimo, um terço a mais.','**FGTS:** depósito mensal de **8% do salário** pelo empregador, em conta em nome do trabalhador.','**Vale-transporte**, licença-maternidade de 120 dias e licença-paternidade de 5 dias.']],
+  ['ex','Na prática','Carla trabalha de segunda a sexta, 8 horas por dia, e faz 2 horas extras na quinta. Essas 2 horas devem ser pagas com pelo menos 50% a mais do valor da hora normal, ou compensadas por regras de banco de horas, quando válidas.']
+ ],
+ k:[['CLT','Consolidação das Leis do Trabalho, principal lei sobre emprego.'],['Empregado','Pessoa física que trabalha com pessoalidade, não eventualidade, subordinação e onerosidade.'],['Subordinação','Dever de seguir ordens e direção do empregador.'],['Jornada de trabalho','Tempo que o empregado fica à disposição do empregador.'],['Hora extra','Trabalho além da jornada, pago com adicional mínimo de 50%.'],['FGTS','Fundo de Garantia do Tempo de Serviço, com depósitos mensais de 8% do salário.'],['13º salário','Gratificação anual paga ao empregado, em duas parcelas.']],
+ r:['Vínculo existe quando há pessoalidade, não eventualidade, subordinação e salário.','Jornada normal: 8 horas por dia e 44 por semana.','Hora extra: no mínimo 50% a mais.','Direitos básicos: 13º, férias com um terço a mais e FGTS de 8%.']},
+
+m6l2:{t:'Demissão e Justiça do Trabalho',min:8,
+ intro:'Como termina um contrato de trabalho, o que cada forma de saída garante ao trabalhador e como reclamar na Justiça.',
+ b:[
+  ['h','Formas de término do contrato'],
+  ['ul',['**Dispensa sem justa causa:** o empregador decide dispensar o empregado.','**Dispensa por justa causa:** o empregado cometeu falta grave (CLT, art. 482).','**Pedido de demissão:** o empregado decide sair.','**Acordo entre as partes:** a rescisão é combinada (CLT, art. 484-A).']],
+  ['h','O que cada saída garante'],
+  ['p','Em linhas gerais, e conferindo sempre o caso concreto:'],
+  ['ul',['**Sem justa causa:** saldo de salário, aviso prévio (trabalhado ou indenizado), férias vencidas e proporcionais com um terço, 13º proporcional, saque do FGTS e **multa de 40%** sobre o FGTS, e possibilidade de seguro-desemprego.','**Justa causa:** em regra apenas o saldo de salário e as férias vencidas. Perde aviso prévio, multa do FGTS, 13º proporcional e seguro-desemprego.','**Pedido de demissão:** saldo de salário, férias vencidas e proporcionais com um terço e 13º proporcional. Não há multa de 40% nem saque do FGTS.','**Acordo:** metade do aviso prévio, **multa de 20%**, saque de 80% do FGTS, mas sem seguro-desemprego.']],
+  ['p','O **aviso prévio** é de 30 dias, com mais 3 dias por ano de serviço completo, até o limite de 90 dias (Lei 12.506/2011). O pagamento das verbas rescisórias deve ocorrer em até 10 dias após o término do contrato (CLT, art. 477).'],
+  ['h','Assédio moral'],
+  ['p','**Assédio moral** é a conduta repetida de humilhar, constranger ou isolar o trabalhador, ferindo sua dignidade. Pode gerar indenização por dano moral. Isso é diferente de uma cobrança normal de resultados, que faz parte do poder de direção do empregador.'],
+  ['h','Como reclamar na Justiça do Trabalho'],
+  ['ul',['A Justiça do Trabalho julga, em regra, conflitos decorrentes da relação de trabalho (CF, art. 114).','O trabalhador apresenta uma **reclamação trabalhista**, e a CLT permite que ele a faça sem advogado (art. 791), embora ter um ajude muito.','**Prazo:** até **2 anos** depois do fim do contrato, podendo cobrar direitos dos **últimos 5 anos** (CF, art. 7º, XXIX).','Há tentativa de conciliação, depois instrução e sentença.']],
+  ['ex','Na prática','Marcos foi dispensado sem justa causa em março de 2025. Ele tem até março de 2027 para entrar com a ação e, ao entrar, pode cobrar direitos relativos aos últimos 5 anos anteriores à data da ação.']
+ ],
+ k:[['Justa causa','Falta grave do empregado que permite a dispensa sem as verbas de uma dispensa comum.'],['Aviso prévio','Comunicação antecipada do fim do contrato, de 30 dias ou mais.'],['Verbas rescisórias','Valores que o empregado recebe ao fim do contrato.'],['Multa de 40% do FGTS','Valor pago pelo empregador na dispensa sem justa causa, sobre o saldo do FGTS.'],['Assédio moral','Conduta repetida que humilha ou constrange o trabalhador.'],['Reclamação trabalhista','Ação ajuizada na Justiça do Trabalho por quem busca direitos trabalhistas.'],['Prescrição bienal','Prazo de 2 anos após o fim do contrato para ajuizar a ação.']],
+ r:['Sem justa causa: aviso, multa de 40% do FGTS, saque e, em regra, seguro-desemprego.','Pedido de demissão não dá multa nem saque do FGTS.','Prazo para reclamar: 2 anos do fim do contrato, cobrando até 5 anos para trás.','Assédio moral pode gerar indenização por dano moral.']},
+
+m7l1:{t:'Direito digital',min:6,
+ intro:'Seus dados, o que você posta e o que acontece em caso de fraude online: o direito digital trata de tudo isso.',
+ b:[
+  ['h','LGPD: Lei Geral de Proteção de Dados'],
+  ['p','A **LGPD (Lei 13.709/2018)** regula como empresas e órgãos públicos podem coletar e usar dados pessoais. **Dado pessoal** é qualquer informação que identifique uma pessoa, como nome, CPF e e-mail. **Dado sensível** é o que trata de saúde, religião, origem racial, opinião política e outros, e tem proteção reforçada.'],
+  ['ul',['**Titular:** a pessoa a quem os dados se referem.','**Controlador:** quem decide como os dados são tratados.','**Operador:** quem trata os dados em nome do controlador.','**ANPD:** a Autoridade Nacional de Proteção de Dados, que fiscaliza.']],
+  ['p','O tratamento de dados precisa de uma **base legal**, como o consentimento do titular ou o cumprimento de uma obrigação legal. O titular pode pedir acesso, correção e, em alguns casos, a eliminação dos seus dados.'],
+  ['h','Marco Civil da Internet'],
+  ['p','A **Lei 12.965/2014** é o Marco Civil. Ela garante princípios como **liberdade de expressão, privacidade e neutralidade da rede**, e trata da responsabilidade dos provedores por conteúdo publicado por terceiros. Esse é um tema que o STF reinterpretou recentemente, então vale conferir a regra atual antes de aplicá-la a um caso.'],
+  ['h','Crimes cometidos pela internet'],
+  ['ul',['**Invasão de dispositivo informático** (CP, art. 154-A), criada pela Lei 12.737/2012, a Lei Carolina Dieckmann.','**Fraude eletrônica**, uma forma de estelionato cometida por meios digitais, como golpes por mensagens falsas (CP, art. 171, §2º-A).','Os crimes comuns, como injúria, ameaça e divulgação de imagens íntimas sem autorização, também podem ocorrer online.']],
+  ['ex','Na prática','Uma loja online usa seu e-mail para enviar propaganda de outro produto sem que você tenha concordado e sem outra base legal. Você pode pedir que a empresa pare de usar o dado e, se não resolver, procurar a ANPD ou a Justiça.']
+ ],
+ k:[['LGPD','Lei que regula o tratamento de dados pessoais.'],['Dado pessoal','Informação que identifica ou pode identificar uma pessoa.'],['Dado sensível','Dado sobre saúde, religião, origem racial, convicção política e outros, com proteção reforçada.'],['Titular de dados','A pessoa a quem os dados pessoais se referem.'],['Controlador','Quem decide como os dados pessoais serão tratados.'],['Neutralidade da rede','Princípio de que a internet deve tratar todo o tráfego de forma igual.']],
+ r:['A LGPD protege dados pessoais e dá direitos ao titular.','Dados sensíveis têm proteção reforçada.','O Marco Civil garante liberdade de expressão, privacidade e neutralidade da rede.','Invasão de dispositivo e fraude eletrônica são crimes.']},
+
+m7l2:{t:'Direito tributário',min:6,
+ intro:'Por que se paga imposto, quem cobra cada um e quais são as ideias básicas por trás dos tributos.',
+ b:[
+  ['h','O que é tributo'],
+  ['law','Código Tributário Nacional, art. 3º (resumo)','Tributo é toda prestação pecuniária compulsória, em moeda, que não constitua sanção de ato ilícito, instituída em lei e cobrada mediante atividade administrativa plenamente vinculada.'],
+  ['p','Em outras palavras: é um pagamento em dinheiro, obrigatório, previsto em lei, que não é multa.'],
+  ['h','Espécies de tributo'],
+  ['ul',['**Imposto:** não depende de uma atividade específica do Estado em favor do contribuinte. Exemplo: Imposto de Renda.','**Taxa:** cobrada por serviço público específico e divisível ou pelo exercício do poder de polícia. Exemplo: taxa de coleta de lixo.','**Contribuição de melhoria:** cobrada quando uma obra pública valoriza o imóvel.','Há ainda as **contribuições** e os **empréstimos compulsórios**, previstos na Constituição.']],
+  ['h','Quem cobra o quê'],
+  ['ul',['**União (federais):** Imposto de Renda (IR), IPI.','**Estados e Distrito Federal:** ICMS, IPVA.','**Municípios:** ISS, IPTU.']],
+  ['p','A reforma tributária (Emenda Constitucional 132/2023) prevê a substituição gradual de ICMS, ISS e outros tributos sobre consumo por novos tributos (IBS e CBS), com período de transição. Por isso, vale conferir como está a transição quando for estudar um caso atual.'],
+  ['h','Como nasce a obrigação de pagar'],
+  ['ul',['**Fato gerador:** a situação prevista em lei que faz nascer o tributo, como receber salário ou ser dono de um imóvel urbano.','**Contribuinte:** quem realiza o fato gerador.','**Base de cálculo e alíquota:** o valor sobre o qual se calcula e o percentual aplicado.']],
+  ['law','CF, art. 150, I (resumo)','É vedado à União, aos Estados, ao Distrito Federal e aos Municípios exigir ou aumentar tributo sem lei que o estabeleça.'],
+  ['p','Esse é o princípio da **legalidade tributária**. A **Receita Federal** administra os tributos federais.']
+ ],
+ k:[['Tributo','Pagamento obrigatório em dinheiro, previsto em lei, que não é sanção.'],['Imposto','Tributo que não está ligado a uma atividade estatal específica.'],['Taxa','Tributo cobrado por serviço público específico ou poder de polícia.'],['Fato gerador','Situação prevista em lei que gera a obrigação de pagar o tributo.'],['Contribuinte','Quem realiza o fato gerador e deve pagar o tributo.'],['Alíquota','Percentual aplicado sobre a base de cálculo.']],
+ r:['Tributo é pagamento obrigatório, em dinheiro, criado por lei, que não é multa.','Imposto não tem contraprestação direta. Taxa remunera serviço específico ou poder de polícia.','União, estados e municípios cobram impostos diferentes.','Nenhum tributo pode ser criado ou aumentado sem lei.']},
+
+m7l3:{t:'Direito ambiental',min:6,
+ intro:'O meio ambiente é direito de todos e dever de todos. Veja como a lei o protege e quem responde por danos.',
+ b:[
+  ['h','Direito de todos'],
+  ['law','CF, art. 225 (resumo)','Todos têm direito ao meio ambiente ecologicamente equilibrado, bem de uso comum do povo e essencial à sadia qualidade de vida, impondo-se ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações.'],
+  ['h','Princípios importantes'],
+  ['ul',['**Prevenção:** evitar danos que já se sabe que podem acontecer.','**Precaução:** na dúvida científica sobre um risco grave, deve-se agir com cautela.','**Poluidor-pagador:** quem polui deve arcar com os custos de evitar e reparar o dano.']],
+  ['h','Três tipos de responsabilidade'],
+  ['p','Quem causa dano ambiental pode responder ao mesmo tempo nas três áreas, porque elas são independentes:'],
+  ['ul',['**Civil:** reparar o dano. É **objetiva**, ou seja, independe de culpa (Lei 6.938/1981, art. 14, §1º).','**Administrativa:** multas e embargos aplicados por órgãos ambientais.','**Penal:** crimes ambientais, previstos na **Lei 9.605/1998**. Empresas também podem ser responsabilizadas penalmente (CF, art. 225, §3º).']],
+  ['h','Código Florestal'],
+  ['p','O Código Florestal (Lei 12.651/2012) estabelece regras de proteção da vegetação nativa em imóveis rurais. Dois conceitos centrais:'],
+  ['ul',['**Área de Preservação Permanente (APP):** áreas sensíveis, como margens de rios e topos de morros, que devem ser protegidas.','**Reserva Legal:** porcentagem do imóvel rural que deve ser mantida com vegetação nativa.']],
+  ['ex','Na prática','Uma fábrica despeja resíduos em um rio. Ela pode ser obrigada a recuperar a área e indenizar (civil, sem precisar de culpa), ser multada pelo órgão ambiental (administrativa) e ter dirigentes e a própria empresa processados por crime ambiental (penal).']
+ ],
+ k:[['Dano ambiental','Lesão ao meio ambiente que gera dever de reparar.'],['Princípio da precaução','Agir com cautela diante de risco grave, mesmo sem certeza científica.'],['Poluidor-pagador','Princípio segundo o qual quem polui deve arcar com os custos do dano.'],['Responsabilidade objetiva','Dever de reparar que independe de prova de culpa.'],['APP','Área de Preservação Permanente, protegida por lei.'],['Reserva Legal','Parte do imóvel rural que deve ser mantida com vegetação nativa.']],
+ r:['O meio ambiente equilibrado é direito de todos (CF, art. 225).','Quem causa dano pode responder nas esferas civil, administrativa e penal ao mesmo tempo.','A responsabilidade civil por dano ambiental é objetiva.','Empresas podem ser responsabilizadas por crimes ambientais.']},
+
+m7l4:{t:'Direito empresarial',min:6,
+ intro:'Abrir um negócio, escolher o formato, e o que acontece quando a empresa entra em crise.',
+ b:[
+  ['h','Quem é empresário'],
+  ['law','Código Civil, art. 966 (resumo)','Considera-se empresário quem exerce profissionalmente atividade econômica organizada para a produção ou a circulação de bens ou de serviços.'],
+  ['p','Empresário pode ser uma **pessoa física** que atua em nome próprio (empresário individual, incluindo o MEI) ou uma **sociedade empresária**, formada por sócios.'],
+  ['h','Formatos mais comuns'],
+  ['ul',['**MEI (microempreendedor individual):** formalização simples para pequenos negócios, com limite anual de faturamento definido em lei. Confira o valor atual antes de decidir.','**Sociedade limitada (LTDA):** os sócios respondem de forma limitada, em regra, pelas obrigações da empresa. O patrimônio pessoal fica separado do da sociedade.','**Sociedade anônima (SA):** o capital é dividido em **ações**. Comum em grandes empresas.']],
+  ['p','A separação entre o patrimônio da empresa e o dos sócios tem exceção: a **desconsideração da personalidade jurídica** (CC, art. 50) permite alcançar bens dos sócios em caso de abuso, como fraude ou confusão patrimonial.'],
+  ['h','Contratos empresariais'],
+  ['p','Empresas fazem contratos todos os dias, como compra e venda, distribuição, franquia e prestação de serviços. Valem as regras gerais dos contratos, com atenção especial ao que foi livremente negociado entre as partes.'],
+  ['h','Crise da empresa: recuperação e falência'],
+  ['p','A **Lei 11.101/2005** trata da crise empresarial.'],
+  ['ul',['**Recuperação judicial:** a empresa em dificuldade apresenta um plano e negocia com os credores para continuar funcionando, manter empregos e pagar suas dívidas.','**Falência:** quando a empresa não consegue se recuperar, seus bens são vendidos para pagar os credores, seguindo uma ordem legal.']],
+  ['ex','Na prática','Uma padaria constituída como LTDA fica com dívidas altas após uma crise. Em regra, os credores cobram da empresa, e não do patrimônio pessoal dos sócios, salvo exceções como a desconsideração da personalidade jurídica.']
+ ],
+ k:[['Empresário','Quem exerce profissionalmente atividade econômica organizada.'],['MEI','Microempreendedor individual, modalidade simplificada para pequenos negócios.'],['Sociedade limitada','Sociedade em que a responsabilidade dos sócios é limitada, em regra.'],['Sociedade anônima','Sociedade com capital dividido em ações.'],['Desconsideração da personalidade jurídica','Medida que permite alcançar bens dos sócios em caso de abuso da empresa.'],['Recuperação judicial','Procedimento para a empresa em crise negociar com credores e continuar funcionando.'],['Falência','Execução coletiva dos bens da empresa insolvente para pagar credores.']],
+ r:['Empresário exerce atividade econômica organizada e profissional.','LTDA e SA separam o patrimônio da empresa do patrimônio dos sócios, em regra.','Em caso de abuso, é possível desconsiderar a personalidade jurídica.','Recuperação judicial busca salvar a empresa. Falência liquida os bens para pagar credores.']}
+};
+
+/* ------------------------------------------------------------------ materiais por módulo */
+const P='https://www.planalto.gov.br/ccivil_03/';
+const YT=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const RES={
+base:{
+ leis:[['Constituição Federal (Senado Federal)','https://www25.senado.leg.br/web/atividade/legislacao/constituicao-federal','Texto oficial, com versões para ler e baixar'],['Constituição Federal (Câmara dos Deputados)','https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988','Download em HTML, DOCX e PDF']],
+ livros:[['Introdução ao Estudo do Direito, de Paulo Nader (PDF na biblioteca do STJ)','https://bdjur.stj.jus.br/jspui/bitstream/2011/25091/introducao_estudo_direito_nader_43.ed.pdf','Livro do seu plano. Confira os termos de uso do repositório antes de baixar.'],['Como ter acesso gratuito à Constituição (Senado)','https://www12.senado.leg.br/perguntas-frequentes/canais-de-atendimento/biblioteca/como-posso-ter-acesso-gratuito-ao-texto-integral-da-constituicao-do-brasil','Guia oficial do Senado']],
+ videos:[['Introdução ao estudo do direito para iniciantes','introdução ao estudo do direito aula iniciantes'],['Direito Sem Aperreio: episódios introdutórios','Direito Sem Aperreio introdução ao direito'],['O que é direito? Conceitos básicos','o que é direito conceitos básicos aula']],
+ pod:[['Podcast Direito em Dia (Spotify)','https://open.spotify.com/search/Direito%20em%20Dia']]},
+m1:{
+ leis:[['LINDB, Lei de Introdução às Normas do Direito Brasileiro',P+'decreto-lei/del4657compilado.htm','Regras sobre vigência e aplicação das leis'],['Constituição Federal (texto completo)',P+'constituicao/constituicao.htm','Para consultar os artigos citados']],
+ livros:[['Introdução ao Estudo do Direito, de Paulo Nader (PDF na biblioteca do STJ)','https://bdjur.stj.jus.br/jspui/bitstream/2011/25091/introducao_estudo_direito_nader_43.ed.pdf','Confira os termos de uso do repositório antes de baixar.'],['Introdução ao Estudo do Direito, de Sílvio de Salvo Venosa (PDF na biblioteca do STJ)','https://bdjur.stj.jus.br/jspui/bitstream/2011/73925/introdu%c3%a7%c3%a3o_estudo_direito_venosa_7.ed.pdf','Alternativa ao Nader. Confira os termos de uso.']],
+ videos:[['Direito Sem Aperreio: introdução ao direito','Direito Sem Aperreio introdução ao direito'],['Fontes do direito: lei, costume, jurisprudência e doutrina','fontes do direito lei costume jurisprudência doutrina aula'],['Hierarquia das normas: pirâmide de Kelsen','hierarquia das normas pirâmide de Kelsen aula']],
+ pod:[['Podcast Direito em Dia (Spotify)','https://open.spotify.com/search/Direito%20em%20Dia']]},
+m2:{
+ leis:[['Constituição Federal (Planalto)',P+'constituicao/constituicao.htm','Texto completo e atualizado'],['Constituição Federal (Câmara, com PDF)','https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988','Download em PDF, DOCX e HTML']],
+ livros:[['Curso de Direito Constitucional, de Alexandre de Moraes','','Livro do seu plano, de venda no comércio. Procure na biblioteca de uma universidade ou no Minha Biblioteca.']],
+ videos:[['Estratégia Concursos: direito constitucional, aulas gratuitas','Estratégia Concursos direito constitucional aula gratuita'],['Direitos e garantias fundamentais: art. 5º explicado','art 5 constituição federal direitos fundamentais aula'],['Remédios constitucionais: habeas corpus, mandado de segurança','remédios constitucionais habeas corpus mandado de segurança aula']],
+ pod:[]},
+m3:{
+ leis:[['Código Civil (Lei 10.406/2002)',P+'leis/2002/l10406compilada.htm','Texto completo e atualizado']],
+ livros:[['Manual de Direito Civil, de Flávio Tartuce','','Livro do seu plano, de venda no comércio. Procure em biblioteca universitária ou no Minha Biblioteca.']],
+ videos:[['Professor Flávio Tartuce: direito civil','Flávio Tartuce direito civil aula'],['Capacidade civil e personalidade explicadas','capacidade civil personalidade pessoa natural aula'],['Responsabilidade civil e contratos para iniciantes','responsabilidade civil contratos direito civil iniciantes']],
+ pod:[]},
+m4:{
+ leis:[['CDC (Lei 8.078/1990), texto completo',P+'leis/l8078compilado.htm','Leitura direta recomendada no seu plano'],['CDC e normas correlatas (PDF do Senado)','https://www2.senado.leg.br/bdsf/bitstream/handle/id/597593/CDC_normas_correlatas_6ed.pdf','PDF oficial, 6ª edição']],
+ livros:[['Guias práticos do Procon-SP','','Procure “Procon-SP cartilhas” no site do órgão, com material gratuito.']],
+ videos:[['Consumidor Moderno: direitos do consumidor','Consumidor Moderno direitos do consumidor'],['Direito de arrependimento e compras online','direito de arrependimento compras online CDC'],['Vício e defeito do produto no CDC','vício e defeito do produto CDC aula']],
+ pod:[]},
+m5:{
+ leis:[['Código Penal (Decreto-Lei 2.848/1940)',P+'decreto-lei/del2848compilado.htm','Texto completo e atualizado'],['Código de Processo Penal (Decreto-Lei 3.689/1941)',P+'decreto-lei/del3689compilado.htm','Texto completo e atualizado']],
+ livros:[['Manual de Direito Penal, de Rogério Sanches Cunha','','Livro do seu plano, de venda no comércio. Procure em biblioteca universitária ou no Minha Biblioteca.']],
+ videos:[['Direito Sem Aperreio: série de direito penal','Direito Sem Aperreio direito penal'],['Teoria do crime: fato típico, ilícito e culpável','teoria do crime fato típico ilicitude culpabilidade aula'],['Como funciona o processo penal','como funciona o processo penal inquérito denúncia aula']],
+ pod:[]},
+m6:{
+ leis:[['CLT (Decreto-Lei 5.452/1943)',P+'decreto-lei/del5452.htm','Texto completo e atualizado'],['Constituição Federal, art. 7º',P+'constituicao/constituicao.htm','Direitos dos trabalhadores']],
+ livros:[['Curso de Direito do Trabalho, de Maurício Godinho Delgado','','Livro do seu plano, de venda no comércio. Procure em biblioteca universitária ou no Minha Biblioteca.']],
+ videos:[['Advogado Trabalhista: direitos na demissão','Advogado Trabalhista rescisão direitos demissão'],['Jornada de trabalho e horas extras','jornada de trabalho horas extras CLT aula'],['Vínculo de emprego: requisitos da CLT','vínculo empregatício requisitos CLT aula']],
+ pod:[]},
+m7:{
+ leis:[['LGPD (Lei 13.709/2018)',P+'_ato2015-2018/2018/lei/l13709.htm','Proteção de dados pessoais'],['Marco Civil da Internet (Lei 12.965/2014)',P+'_ato2011-2014/2014/lei/l12965.htm','Direitos e deveres na internet'],['Código Tributário Nacional (Lei 5.172/1966)',P+'leis/l5172compilado.htm','Normas gerais de direito tributário'],['Lei de Crimes Ambientais (Lei 9.605/1998)',P+'leis/l9605.htm','Crimes e infrações ambientais'],['Código Florestal (Lei 12.651/2012)',P+'_ato2011-2014/2012/lei/l12651.htm','Proteção da vegetação nativa'],['Lei de Falências e Recuperação (Lei 11.101/2005)',P+'_ato2004-2006/2005/lei/l11101.htm','Crise e insolvência de empresas']],
+ livros:[],
+ videos:[['LGPD explicada para iniciantes','LGPD explicada para iniciantes'],['Direito tributário: impostos e tributos','direito tributário impostos aula iniciantes'],['Direito ambiental: princípios e responsabilidade','direito ambiental princípios responsabilidade aula'],['Direito empresarial: tipos de sociedade, MEI, LTDA e SA','direito empresarial tipos de sociedade MEI LTDA SA aula']],
+ pod:[]}
+};
+
+/* ------------------------------------------------------------------ aba Estudar */
+const GLOSS=(()=>{const seen={},out=[];Object.keys(AULAS).forEach(id=>(AULAS[id].k||[]).forEach(([t,d])=>{if(!seen[t]){seen[t]=1;out.push([t,d,id]);}}));return out.sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'));})();
+const AULA_SEQ=['base',...LESSONS.map(l=>l.id)];
+const lessonById=id=>LESSONS.find(l=>l.id===id)||null;
+function rich(t){const out=[];t.split('**').forEach((s,i)=>{if(!s)return;out.push(i%2?h('strong',null,s):s);});return out;}
+function ext(label,url,desc){
+  return h('li',{class:'lnk'},h('a',{href:url,target:'_blank',rel:'noopener noreferrer'},label,h('span',{'aria-hidden':'true'},' ↗')),desc?h('span',{class:'d'},desc):null);
+}
+function matBlock(key){
+  const r=RES[key];if(!r)return null;
+  const parts=[];
+  if(r.leis&&r.leis.length)parts.push(h('h4',null,'Leis para consultar'),h('ul',{class:'lnks'},r.leis.map(x=>ext(x[0],x[1],x[2]))));
+  if(r.livros&&r.livros.length)parts.push(h('h4',null,'Livros e PDFs'),h('ul',{class:'lnks'},r.livros.map(x=>x[1]?ext(x[0],x[1],x[2]):h('li',{class:'lnk'},h('span',{class:'t'},x[0]),h('span',{class:'d'},x[2])))));
+  if(r.videos&&r.videos.length)parts.push(h('h4',null,'Vídeos no YouTube'),h('ul',{class:'lnks'},r.videos.map(x=>ext(x[0],YT(x[1]),'Abre uma busca no YouTube'))));
+  if(r.pod&&r.pod.length)parts.push(h('h4',null,'Podcast'),h('ul',{class:'lnks'},r.pod.map(x=>ext(x[0],x[1]))));
+  return parts;
+}
+function markRead(id,v){S.read[id]=v===false?-Date.now():Date.now();persist();}
+function aulaRow(id,title,min,lesson){
+  const done=isRead(id);
+  return h('div',{class:'arow'},
+    h('a',{class:'amain',href:'#aula-'+id},h('span',{class:'st'+(done?' on':'')},done?icon('check'):icon('book')),h('span',{class:'tx'},h('b',null,title),h('small',null,(lesson?'Art. '+lesson.art+' · ':'')+min+' min de leitura'+(done?' · lida':'')))),
+    lesson?h('button',{class:'btn ghost small',type:'button',onclick:()=>startLesson(lesson)},'Exercícios'):null);
+}
+function viewStudy(){
+  const total=Object.keys(AULAS).length,rd=Object.keys(AULAS).filter(k=>isRead(k)).length;
+  const frag=[h('h1',{class:'h-page'},'Estudar'),
+    h('p',{class:'lead'},'Leia primeiro, teste depois. Cada aula tem uma lição de exercícios correspondente. Comece pelo básico se for sua primeira vez.'),
+    h('div',{class:'card',style:'margin-bottom:6px'},h('div',{class:'srow'},h('b',null,rd+' de '+total+' aulas lidas'),h('span',{class:'note',style:'margin:0'},'Sem prazo')),
+      h('div',{class:'meter',role:'progressbar','aria-valuemin':0,'aria-valuemax':total,'aria-valuenow':rd,style:'margin-top:8px'},h('i',{style:'width:'+(100*rd/total)+'%'})))];
+  frag.push(h('section',{class:'smod',style:'--h:215'},
+    h('div',{class:'mod-head'},h('span',{class:'tit'},'Ponto de partida'),h('h2',null,'Comece aqui'),h('p',null,'Vocabulário e leitura de leis, para quem parte do zero')),
+    h('div',{class:'alist'},aulaRow('base',AULAS.base.t,AULAS.base.min,null)),
+    h('details',{class:'more'},h('summary',null,'Materiais gratuitos para o básico'),matBlock('base'))));
+  MODS.forEach(m=>{
+    frag.push(h('section',{class:'smod',style:'--h:'+m.h},
+      h('div',{class:'mod-head'},h('span',{class:'tit'},'Título '+ROM[m.i]),h('h2',null,m.t),h('p',null,m.s)),
+      h('div',{class:'alist'},m.ls.map(l=>aulaRow(l.id,AULAS[l.id].t,AULAS[l.id].min,l))),
+      h('details',{class:'more'},h('summary',null,'Leis, livros, vídeos e podcasts'),matBlock(m.id))));
+  });
+  frag.push(h('div',{class:'sec'},'Glossário'));
+  const list=h('div',{class:'gloss'}),q=h('input',{id:'gloss-q',class:'search',type:'search',placeholder:'Buscar termo (ex.: sanção, dolo, FGTS)','aria-label':'Buscar no glossário'});
+  function paintG(){const t=q.value.trim().toLowerCase();const rows=GLOSS.filter(g=>!t||g[0].toLowerCase().includes(t)||g[1].toLowerCase().includes(t));
+    list.replaceChildren(...(rows.length?rows.map(g=>h('div',{class:'g'},h('a',{href:'#aula-'+g[2]},h('b',null,g[0])),h('span',null,g[1]))):[h('div',{class:'empty'},'Nenhum termo encontrado.')]));}
+  q.addEventListener('input',paintG);paintG();
+  frag.push(q,list,h('p',{class:'note',style:'margin-top:18px'},'Os links abrem sites externos em outra aba. Leis vêm dos sites oficiais do Planalto, Senado e Câmara. Os vídeos abrem uma busca no YouTube, e você escolhe o que assistir. Livros comerciais não são distribuídos aqui. Para eles, procure bibliotecas ou serviços com acesso legal.'));
+  main.replaceChildren(...frag);
+}
+function blocks(bl){
+  return bl.map(b=>{
+    const k=b[0];
+    if(k==='h')return h('h2',{class:'ah'},b[1]);
+    if(k==='p')return h('p',{class:'ap'},rich(b[1]));
+    if(k==='ul')return h('ul',{class:'al'},b[1].map(x=>h('li',null,rich(x))));
+    if(k==='ex')return h('div',{class:'abox'},h('b',null,b[1]),h('p',null,rich(b[2])));
+    if(k==='law')return h('blockquote',{class:'alaw'},h('p',null,b[2]),h('cite',null,b[1]));
+    return null;
+  });
+}
+function viewAula(id){
+  const a=AULAS[id];if(!a){location.hash='#estudar';return;}
+  const l=lessonById(id),idx=AULA_SEQ.indexOf(id),nextId=AULA_SEQ[idx+1],mat=l?matBlock(l.mod.id):matBlock('base');
+  const read=isRead(id);
+  const kick=l?'Título '+ROM[l.mod.i]+' · Art. '+l.art:'Ponto de partida';
+  const frag=[
+    h('a',{class:'back',href:'#estudar'},'← Todas as aulas'),
+    h('article',{class:'aula',style:'--h:'+(l?l.mod.h:215)},
+      h('div',{class:'kicker'},kick),h('h1',{class:'at'},a.t),h('p',{class:'meta'},a.min+' min de leitura'),h('p',{class:'intro'},a.intro),
+      ...blocks(a.b),
+      h('h2',{class:'ah'},'Termos desta aula'),
+      h('div',{class:'terms'},a.k.map(x=>h('div',{class:'term'},h('b',null,x[0]),h('span',null,x[1])))),
+      h('div',{class:'resumo'},h('h2',null,'Resumo'),h('ul',{class:'al'},a.r.map(x=>h('li',null,x)))),
+      mat&&mat.length?h('details',{class:'more',style:'margin-top:18px'},h('summary',null,'Para aprofundar: leis, livros e vídeos'),mat):null),
+    h('div',{class:'cta'},
+      l?h('button',{class:'btn block',type:'button',onclick:()=>{markRead(id);location.hash='#trilha';startLesson(l);}},'Testar o que aprendi'):h('a',{class:'btn block',href:'#trilha',onclick:()=>markRead(id)},'Ir para a trilha'),
+      h('div',{class:'row-actions'},
+        h('button',{class:'btn ghost small',type:'button',onclick:e=>{const v=!isRead(id);markRead(id,v);e.currentTarget.textContent=v?'Lida. Desmarcar':'Marcar como lida';}},read?'Lida. Desmarcar':'Marcar como lida'),
+        nextId?h('a',{class:'btn ghost small',href:'#aula-'+nextId},'Próxima aula'):null))
+  ];
+  main.replaceChildren(...frag);window.scrollTo(0,0);
+}
+function openLessonChoice(l){
+  const a=AULAS[l.id];
+  if(isRead(l.id)||!a){startLesson(l);return;}
+  const m=h('div',{class:'modal',role:'dialog','aria-modal':'true'},h('div',{class:'box'},
+    h('h3',null,'Art. '+l.art+' · '+l.n),
+    h('p',null,'Você ainda não leu a aula deste tema. Quer ler antes (cerca de '+a.min+' minutos) ou ir direto aos exercícios?'),
+    h('button',{class:'btn',onclick:()=>{m.remove();location.hash='#aula-'+l.id;}},'Ler a aula primeiro'),
+    h('button',{class:'btn ghost',onclick:()=>{m.remove();startLesson(l);}},'Ir direto aos exercícios'),
+    h('button',{class:'btn ghost small',onclick:()=>m.remove()},'Cancelar')));
+  document.body.append(m);m.querySelector('.btn').focus();
+}
+
+/* ------------------------------------------------------------------ início */
+$('#brand-ic').replaceChildren(icon('scale'));
+route();
+handleAuthHash().then(()=>{if(SYNC_ON&&auth)syncNow();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();});
+window.addEventListener('online',()=>syncNow());
+setInterval(()=>{if(document.visibilityState==='visible')syncNow();},90000);
+/* Android: botão voltar do sistema */
+const CapApp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+if(CapApp&&CapApp.addListener){CapApp.addListener('backButton',()=>{
+  const md=document.querySelector('.modal');
+  if(md){md.remove();return;}
+  if(!$('#lesson').hidden){if(L&&L.finished)closeLesson();else askExit();return;}
+  if((location.hash||'#trilha')!=='#trilha'){location.hash='#trilha';return;}
+  CapApp.exitApp();});}
+/* Web instalável (PWA) */
+if('serviceWorker' in navigator&&!window.Capacitor&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</body>
+</html>

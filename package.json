@@ -1,0 +1,20 @@
+{
+  "name": "trilha-do-direito",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trilha do Direito: estudo de direito estilo jogo, com sincronização entre web, celular e tablet.",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:assets": "capacitor-assets generate --android",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.0"
+  }
+}

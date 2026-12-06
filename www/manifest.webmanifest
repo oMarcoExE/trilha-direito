@@ -1,0 +1,17 @@
+{
+  "name": "Trilha do Direito",
+  "short_name": "Trilha do Direito",
+  "description": "Estude direito em lições curtas, estilo jogo, com progresso sincronizado.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EEF0F7",
+  "theme_color": "#3347E4",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
